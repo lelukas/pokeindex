@@ -1,0 +1,145 @@
+<script setup lang="ts">
+import { Plus } from '@lucide/vue'
+import IconButton from '@/components/IconButton.vue'
+import TypeBadge from '@/components/TypeBadge.vue'
+import type { Pokemon } from '@/types/pokeapi'
+
+const { pokemon } = defineProps<{ pokemon: Pokemon }>()
+
+defineEmits<{
+  /** The card was activated (name button or anywhere on the card). */
+  select: []
+  /** The add to team button was clicked. */
+  add: []
+}>()
+
+const number = `#${String(pokemon.id).padStart(3, '0')}`
+const image = pokemon.sprites.other['official-artwork'].front_default
+</script>
+
+<template>
+  <article class="card">
+    <header class="header">
+      <h3 class="name">
+        <!-- Stretched over the whole card so the card is one click target
+             without nesting the add button inside another button. -->
+        <button class="select" type="button" @click="$emit('select')">
+          {{ pokemon.name }}
+        </button>
+      </h3>
+      <span class="number">{{ number }}</span>
+    </header>
+
+    <div class="image">
+      <img v-if="image" :src="image" :alt="pokemon.name" width="120" height="120" loading="lazy" />
+    </div>
+
+    <footer class="footer">
+      <div class="types">
+        <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" />
+      </div>
+      <IconButton
+        class="add"
+        label="Add to team"
+        :icon="Plus"
+        shape="round"
+        @click="$emit('add')"
+      />
+    </footer>
+  </article>
+</template>
+
+<style scoped>
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+
+  &:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &:has(.select:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.name {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-on-canvas);
+  text-transform: capitalize;
+}
+
+.select {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.number {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-on-surface-muted);
+}
+
+.image {
+  display: grid;
+  place-items: center;
+  block-size: 9rem; /* 144px */
+
+  img {
+    inline-size: 7.5rem; /* 120px */
+    block-size: 7.5rem;
+    object-fit: contain;
+  }
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.types {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+/* Above the stretched select button. */
+.add {
+  position: relative;
+}
+</style>
