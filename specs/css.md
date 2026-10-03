@@ -222,9 +222,7 @@ Outside these cases, keep the `@media` nested in the selector.
 ## Mixins
 
 `src/styles/mixins.pcss` holds reusable layouts built on tokens and breakpoints. Check
-it before writing a layout by hand: each mixin has a comment saying what it does and
-how to call it. That file is the only documentation, so keep the comment up to date
-when you change a mixin.
+it before writing a layout by hand.
 
 New mixins must use tokens and the generated breakpoints, and stay mobile-first.
 

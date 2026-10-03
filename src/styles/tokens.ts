@@ -21,7 +21,6 @@ export const tokens = {
     'icon-ability': '#facc15',      // Figma: Candlelight
   },
 
-  // Pokémon type colors. Key = PokéAPI `type.name`: var(--type-${name}).
   type: {
     normal: '#a8a878',    // Figma: Hillary
     fire: '#f08030',      // Figma: Jaffa
@@ -43,8 +42,6 @@ export const tokens = {
     fairy: '#ee99ac',     // Figma: Wewak
   },
 
-  // 4px scale: key = px / 4. Figma paddings include the 1px border:
-  // in CSS, subtract the border (e.g. Figma 13px with a 1px border = padding 12px).
   spacing: {
     0.5: '0.125rem',  // 2px
     1: '0.25rem',     // 4px
@@ -63,7 +60,6 @@ export const tokens = {
     full: '9999px',
   },
 
-  // Fixed sizes taken from the design.
   size: {
     card: '16.25rem',      // 260px · Pokémon card width (Figma: 261, so five fit in 1368px)
     container: '87.5rem',  // 1400px · page container max width
@@ -83,7 +79,6 @@ export const tokens = {
     sans: "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   },
 
-  // font-size and line-height share keys: the `lg` pair is 18/28.
   'font-size': {
     xs: '0.75rem',      // 12px
     sm: '0.875rem',     // 14px
@@ -111,7 +106,6 @@ export const tokens = {
     bold: 700,
   },
 
-  // Mobile-first: each breakpoint applies from its width upward.
   breakpoint: {
     sm: '(width >= 0px)',
     md: '(width >= 768px)',
