@@ -5,7 +5,7 @@ import AppNavbar from '@/components/AppNavbar.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
 
 const types = ref<string[]>([])
-const selectedType = ref<string | null>(null)
+const selectedTypes = ref<string[]>([])
 
 const controller = new AbortController()
 
@@ -24,7 +24,7 @@ onUnmounted(() => controller.abort())
 <template>
   <main class="app">
     <AppNavbar />
-    <TypeFilter v-if="types.length" v-model="selectedType" :types="types" />
+    <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
   </main>
 </template>
 

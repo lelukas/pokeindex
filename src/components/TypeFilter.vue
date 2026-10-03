@@ -6,12 +6,14 @@ defineProps<{
   types: string[]
 }>()
 
-/** The selected type name, or `null` for no filter. */
-const selected = defineModel<string | null>({ default: null })
+/** Selected type names. The parent owns this state; the component only displays it. */
+const selected = defineModel<string[]>({ default: () => [] })
 
-// Clicking the selected tag again clears the filter.
+/** Emits the next selection, with `type` added or removed. */
 function toggle(type: string) {
-  selected.value = selected.value === type ? null : type
+  selected.value = selected.value.includes(type)
+    ? selected.value.filter((name) => name !== type)
+    : [...selected.value, type]
 }
 </script>
 
@@ -23,7 +25,7 @@ function toggle(type: string) {
         v-for="type in types"
         :key="type"
         :type="type"
-        :selected="selected === type"
+        :selected="selected.includes(type)"
         @click="toggle(type)"
       />
     </div>
