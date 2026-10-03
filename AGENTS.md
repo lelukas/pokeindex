@@ -42,6 +42,7 @@ Read the relevant spec before working in its area.
 | ------------------------------------ | --------------------------------------- | ------- |
 | [specs/commits.md](specs/commits.md) | Commit messages, scope, and git rules   | Ready   |
 | [specs/css.md](specs/css.md)         | CSS conventions, tokens, responsiveness | Ready   |
+| [specs/figma.md](specs/figma.md)     | Reading the design with `fig`, icons    | Ready   |
 
 ## Ground rules
 
