@@ -1,0 +1,15 @@
+@import './generated/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  color: var(--color-on-canvas);
+  background: var(--color-canvas);
+}

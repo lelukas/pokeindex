@@ -1,0 +1,114 @@
+// Fonte única dos design tokens. Edite aqui e rode `npm run tokens`.
+// Chaves com ponto (ex.: '0.5') viram `--spacing-0-5` no CSS e `Spacing0_5` no TS.
+// Comentários `Figma:` apontam o nome do estilo no arquivo de design, para rastreio.
+
+export const tokens = {
+  color: {
+    canvas: '#f9fafb',              // Figma: Athens Gray · fundo da página
+    'on-canvas': '#020817',         // Figma: Black Pearl
+    surface: '#ffffff',             // Figma: White · cards, botões, modal
+    'on-surface': '#020817',        // Figma: Black Pearl
+    'surface-muted': '#f1f5f9',     // Figma: Catskill White · Tablist, trilho da barra
+    'on-surface-muted': '#64748b',  // Figma: Slate Gray · ex.: "#001"
+    line: '#e2e8f0',                // Figma: Mystic · bordas
+    primary: '#2563eb',             // Figma: Royal Blue · Load More
+    'primary-hover': '#64748b',     // Figma: Slate Gray · hover do Load More
+    'on-primary': '#ffffff',        // Figma: White
+    ink: '#0f172a',                 // Figma: Ebony
+    'icon-height': '#60a5fa',       // Figma: Malibu
+    'icon-weight': '#4ade80',       // Figma: Shamrock
+    'icon-ability': '#facc15',      // Figma: Candlelight
+  },
+
+  // Cores dos tipos Pokémon. Chave = `type.name` da PokéAPI: var(--type-${name}).
+  type: {
+    normal: '#a8a878',    // Figma: Hillary
+    fire: '#f08030',      // Figma: Jaffa
+    water: '#6890f0',     // Figma: Cornflower Blue
+    electric: '#f8d030',  // Figma: Saffron
+    grass: '#78c850',     // Figma: Mantis
+    ice: '#98d8d8',       // Figma: Aqua Island
+    fighting: '#c03028',  // Figma: Tall Poppy
+    poison: '#a040a0',    // Figma: Plum
+    ground: '#e0c068',    // Figma: Equator
+    flying: '#a890f0',    // Figma: Portage
+    psychic: '#f85888',   // Figma: French Rose
+    bug: '#a8b820',       // Figma: Citron
+    rock: '#b8a038',      // Figma: Roti
+    ghost: '#705898',     // Figma: Scampi
+    dragon: '#7038f8',    // Figma: Electric Violet
+    dark: '#705848',      // Figma: Tobacco Brown
+    steel: '#b8b8d0',     // Figma: Lavender Gray
+    fairy: '#ee99ac',     // Figma: Wewak
+  },
+
+  // Escala de 4px: chave = px / 4. Paddings do Figma incluem a borda de 1px:
+  // no CSS, desconte a borda (ex.: Figma 13px com borda 1px = padding 12px).
+  spacing: {
+    0.5: '0.125rem',  // 2px
+    1: '0.25rem',     // 4px
+    1.5: '0.375rem',  // 6px
+    2: '0.5rem',      // 8px
+    3: '0.75rem',     // 12px
+    4: '1rem',        // 16px
+    6: '1.5rem',      // 24px
+    8: '2rem',        // 32px
+  },
+
+  radius: {
+    sm: '0.25rem',   // 4px
+    md: '0.375rem',  // 6px
+    lg: '0.5rem',    // 8px
+    full: '9999px',
+  },
+
+  'border-width': {
+    1: '1px',
+  },
+
+  shadow: {
+    card: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+    modal: '0 4px 6px -4px rgb(0 0 0 / 0.1), 0 10px 15px -3px rgb(0 0 0 / 0.1)',
+  },
+
+  'font-family': {
+    sans: "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  },
+
+  // font-size e line-height compartilham as chaves: o par `lg` é 18/28.
+  'font-size': {
+    xs: '0.75rem',      // 12px
+    sm: '0.875rem',     // 14px
+    md: '1rem',         // 16px
+    lg: '1.125rem',     // 18px
+    xl: '1.25rem',      // 20px
+    '2xl': '1.5rem',    // 24px
+    '3xl': '1.875rem',  // 30px
+  },
+
+  'line-height': {
+    xs: '1rem',        // 16px
+    sm: '1.25rem',     // 20px
+    md: '1.5rem',      // 24px
+    lg: '1.75rem',     // 28px
+    xl: '1.75rem',     // 28px
+    '2xl': '2rem',     // 32px
+    '3xl': '2.25rem',  // 36px
+  },
+
+  'font-weight': {
+    regular: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
+  },
+
+  // Mobile-first: cada breakpoint vale de si para cima.
+  breakpoint: {
+    sm: '(width >= 0px)',
+    md: '(width >= 768px)',
+    lg: '(width >= 992px)',
+    xl: '(width >= 1200px)',
+    xxl: '(width >= 1400px)',
+  },
+} as const

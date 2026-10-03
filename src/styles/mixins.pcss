@@ -1,0 +1,38 @@
+/* Layouts recorrentes. Usam só tokens e breakpoints gerados. Mobile-first. */
+
+/* Conteúdo centralizado com respiro lateral que cresce por breakpoint. */
+@define-mixin container {
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: var(--spacing-4);
+
+  @media (--md) {
+    padding-inline: var(--spacing-6);
+  }
+
+  @media (--lg) {
+    padding-inline: var(--spacing-8);
+  }
+}
+
+/* Duas colunas a partir de md; empilha abaixo. */
+@define-mixin split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+
+  @media (--md) {
+    flex-direction: row;
+
+    > * {
+      flex: 1 1 0;
+    }
+  }
+}
+
+/* Grid fluido. Uso: @mixin grid 16rem; (largura mínima da coluna) */
+@define-mixin grid $min {
+  display: grid;
+  gap: var(--spacing-4);
+  grid-template-columns: repeat(auto-fill, minmax($min, 1fr));
+}
