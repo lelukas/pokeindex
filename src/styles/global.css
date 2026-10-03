@@ -8,6 +8,16 @@
   padding: 0;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The dialog backdrop does not cover the scrollbar gutter, and the gutter only takes
+   a plain background color, so give it the backdrop color. */
+html:has(dialog[open]) {
+  background-color: var(--color-backdrop);
+}
+
 body {
   font-family: var(--font-family-sans);
   color: var(--color-on-canvas);
