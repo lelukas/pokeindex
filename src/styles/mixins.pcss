@@ -1,6 +1,6 @@
-/* Layouts recorrentes. Usam só tokens e breakpoints gerados. Mobile-first. */
+/* Reusable layouts. They use only generated tokens and breakpoints. Mobile-first. */
 
-/* Conteúdo centralizado, até 1400px, com 16px de respiro lateral (como no Figma). */
+/* Centered content, up to 1400px, with 16px side padding (as in the Figma design). */
 @define-mixin container {
   inline-size: 100%;
   max-inline-size: 87.5rem; /* 1400px */
@@ -8,7 +8,7 @@
   padding-inline: var(--spacing-4);
 }
 
-/* Duas colunas a partir de md; empilha abaixo. */
+/* Two columns from md up; stacked below. */
 @define-mixin split {
   display: flex;
   flex-direction: column;
@@ -23,7 +23,7 @@
   }
 }
 
-/* Grid fluido. Uso: @mixin grid 16rem; (largura mínima da coluna) */
+/* Fluid grid. Usage: @mixin grid 16rem; (minimum column width) */
 @define-mixin grid $min {
   display: grid;
   gap: var(--spacing-4);

@@ -1,18 +1,18 @@
-// Fonte única dos design tokens. Edite aqui e rode `npm run tokens`.
-// Chaves com ponto (ex.: '0.5') viram `--spacing-0-5` no CSS e `Spacing0_5` no TS.
-// Comentários `Figma:` apontam o nome do estilo no arquivo de design, para rastreio.
+// Single source of truth for the design tokens. Edit here and run `npm run tokens`.
+// Keys with a dot (e.g. '0.5') become `--spacing-0-5` in CSS and `Spacing0_5` in TS.
+// `Figma:` comments give the style name in the design file, for traceability.
 
 export const tokens = {
   color: {
-    canvas: '#f9fafb',              // Figma: Athens Gray · fundo da página
+    canvas: '#f9fafb',              // Figma: Athens Gray · page background
     'on-canvas': '#020817',         // Figma: Black Pearl
-    surface: '#ffffff',             // Figma: White · cards, botões, modal
+    surface: '#ffffff',             // Figma: White · cards, buttons, modal
     'on-surface': '#020817',        // Figma: Black Pearl
-    'surface-muted': '#f1f5f9',     // Figma: Catskill White · Tablist, trilho da barra
-    'on-surface-muted': '#64748b',  // Figma: Slate Gray · ex.: "#001"
-    line: '#e2e8f0',                // Figma: Mystic · bordas
+    'surface-muted': '#f1f5f9',     // Figma: Catskill White · Tablist, bar track
+    'on-surface-muted': '#64748b',  // Figma: Slate Gray · e.g. "#001"
+    line: '#e2e8f0',                // Figma: Mystic · borders
     primary: '#2563eb',             // Figma: Royal Blue · Load More
-    'primary-hover': '#64748b',     // Figma: Slate Gray · hover do Load More
+    'primary-hover': '#64748b',     // Figma: Slate Gray · Load More hover
     'on-primary': '#ffffff',        // Figma: White
     ink: '#0f172a',                 // Figma: Ebony
     'icon-height': '#60a5fa',       // Figma: Malibu
@@ -20,7 +20,7 @@ export const tokens = {
     'icon-ability': '#facc15',      // Figma: Candlelight
   },
 
-  // Cores dos tipos Pokémon. Chave = `type.name` da PokéAPI: var(--type-${name}).
+  // Pokémon type colors. Key = PokéAPI `type.name`: var(--type-${name}).
   type: {
     normal: '#a8a878',    // Figma: Hillary
     fire: '#f08030',      // Figma: Jaffa
@@ -42,8 +42,8 @@ export const tokens = {
     fairy: '#ee99ac',     // Figma: Wewak
   },
 
-  // Escala de 4px: chave = px / 4. Paddings do Figma incluem a borda de 1px:
-  // no CSS, desconte a borda (ex.: Figma 13px com borda 1px = padding 12px).
+  // 4px scale: key = px / 4. Figma paddings include the 1px border:
+  // in CSS, subtract the border (e.g. Figma 13px with a 1px border = padding 12px).
   spacing: {
     0.5: '0.125rem',  // 2px
     1: '0.25rem',     // 4px
@@ -75,7 +75,7 @@ export const tokens = {
     sans: "'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   },
 
-  // font-size e line-height compartilham as chaves: o par `lg` é 18/28.
+  // font-size and line-height share keys: the `lg` pair is 18/28.
   'font-size': {
     xs: '0.75rem',      // 12px
     sm: '0.875rem',     // 14px
@@ -103,7 +103,7 @@ export const tokens = {
     bold: 700,
   },
 
-  // Mobile-first: cada breakpoint vale de si para cima.
+  // Mobile-first: each breakpoint applies from its width upward.
   breakpoint: {
     sm: '(width >= 0px)',
     md: '(width >= 768px)',

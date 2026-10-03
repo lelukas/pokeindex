@@ -5,15 +5,15 @@ import { tokens } from '../src/styles/tokens.ts'
 const OUT_DIR = 'src/styles/generated/'
 const HEADER = 'Do not edit directly. Generated from src/styles/tokens.ts by scripts/build-tokens.ts'
 
-// Grupos cujo valor vira número no TS (spacing em rem, weights puros).
+// Groups whose value becomes a number in TS (spacing in rem, plain weights).
 const NUMERIC_GROUPS = new Set(['spacing', 'font-weight'])
 
 const isBreakpoint = (token: TransformedToken) => token.path[0] === 'breakpoint'
 
 const valueOf = (token: TransformedToken) => String(token.$value ?? token.value)
 
-// O Style Dictionary quebra chaves com ponto em níveis do path. Por isso `source` troca
-// '.' por '_' e aqui o '_' volta a ser '-' (CSS) ou fica '_' (TS).
+// Style Dictionary splits dotted keys into path levels. So `source` swaps '.' for '_',
+// and here '_' goes back to '-' (CSS) or stays '_' (TS).
 const kebab = (token: TransformedToken) => token.path.map((part) => part.replace(/_/g, '-')).join('-')
 
 const pascal = (token: TransformedToken) =>
@@ -29,7 +29,7 @@ const source = Object.fromEntries(
   ]),
 )
 
-// Chaves inteiras do JS saem antes das demais ('0.5' viria depois do '8'): ordena spacing pelo número.
+// JS orders integer keys before the rest ('0.5' would come after '8'): sort spacing by number.
 const ordered = (tokens: TransformedToken[]) => {
   const num = (t: TransformedToken) => Number.parseFloat(t.path[1].replace(/_/g, '.'))
   return tokens
