@@ -63,6 +63,12 @@ export const tokens = {
     full: '9999px',
   },
 
+  // Fixed sizes taken from the design.
+  size: {
+    card: '16.25rem',      // 260px · Pokémon card width (Figma: 261, so five fit in 1368px)
+    container: '87.5rem',  // 1400px · page container max width
+  },
+
   'border-width': {
     1: '1px',
   },
