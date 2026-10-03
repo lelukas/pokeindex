@@ -14,6 +14,7 @@ export const tokens = {
     primary: '#2563eb',             // Figma: Royal Blue · Load More
     'primary-hover': '#64748b',     // Figma: Slate Gray · Load More hover
     'on-primary': '#ffffff',        // Figma: White
+    'on-type': '#ffffff',           // Figma: White · text on a filled type tag
     ink: '#0f172a',                 // Figma: Ebony
     'icon-height': '#60a5fa',       // Figma: Malibu
     'icon-weight': '#4ade80',       // Figma: Shamrock
