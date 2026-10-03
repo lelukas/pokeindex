@@ -1,4 +1,7 @@
 import type {
+  ChainLink,
+  EvolutionChain,
+  EvolutionDetail,
   Pokemon,
   PokemonList,
   PokemonSpecies,
@@ -14,6 +17,27 @@ const HIDDEN_TYPES = new Set(['stellar', 'unknown', 'shadow'])
 
 export const DEFAULT_PAGE_SIZE = 40
 
+export interface LevelUpMove {
+  name: string
+  level: number
+}
+
+export interface EvolutionStep {
+  /** Pokémon id, which equals the species id for the default forms. */
+  id: number
+  name: string
+  /** What leads here from the previous step, e.g. `Lv. 16`. Null for the first. */
+  condition: string | null
+}
+
+const toWords = (slug: string) => slug.replaceAll('-', ' ')
+
+function describeEvolution(detail: EvolutionDetail | undefined) {
+  if (!detail) return null
+  if (detail.min_level !== null) return `Lv. ${detail.min_level}`
+  return toWords((detail.item ?? detail.trigger).name)
+}
+
 export const pokemonService = {
   getList(limit = DEFAULT_PAGE_SIZE, offset = 0, signal?: AbortSignal) {
     return get<PokemonList>(`/pokemon?limit=${limit}&offset=${offset}`, signal)
@@ -25,6 +49,11 @@ export const pokemonService = {
 
   getSpecies(idOrName: number | string, signal?: AbortSignal) {
     return get<PokemonSpecies>(`/pokemon-species/${idOrName}`, signal)
+  },
+
+  /** Follows an absolute API URL, such as the `evolution_chain` of a species. */
+  getEvolutionChain(url: string, signal?: AbortSignal) {
+    return get<EvolutionChain>(url.replace(/^.*\/api\/v2/, ''), signal)
   },
 
   async getTypes(signal?: AbortSignal) {
@@ -49,5 +78,41 @@ export const pokemonService = {
       .filter((e) => e.language.name === language)
       .at(-1)
     return entry?.flavor_text.replace(/[\n\f]+/g, ' ') ?? null
+  },
+
+  /**
+   * Level-up moves from the version group that has the most of them (the newest on
+   * a tie), so levels are not mixed across games and the list is complete.
+   * Sorted by level, then name.
+   */
+  getLevelUpMoves(pokemon: Pokemon): LevelUpMove[] {
+    const byGroup = new Map<number, LevelUpMove[]>()
+    for (const { move, version_group_details } of pokemon.moves) {
+      for (const detail of version_group_details) {
+        if (detail.move_learn_method.name !== 'level-up') continue
+        const group = pokemonService.getIdFromUrl(detail.version_group.url)
+        const moves = byGroup.get(group) ?? []
+        moves.push({ name: move.name, level: detail.level_learned_at })
+        byGroup.set(group, moves)
+      }
+    }
+
+    const [, moves = []] =
+      [...byGroup].sort(([idA, a], [idB, b]) => b.length - a.length || idB - idA)[0] ?? []
+    return moves.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
+  },
+
+  /** The chain flattened depth-first, each step with how it is reached. */
+  flattenEvolutions(link: ChainLink, condition: string | null = null): EvolutionStep[] {
+    return [
+      {
+        id: pokemonService.getIdFromUrl(link.species.url),
+        name: link.species.name,
+        condition,
+      },
+      ...link.evolves_to.flatMap((to) =>
+        pokemonService.flattenEvolutions(to, describeEvolution(to.evolution_details[0])),
+      ),
+    ]
   },
 }

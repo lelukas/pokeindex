@@ -67,6 +67,17 @@ export interface PokemonAbility {
   slot: number
 }
 
+export interface PokemonMoveVersion {
+  level_learned_at: number
+  move_learn_method: NamedResource
+  version_group: NamedResource
+}
+
+export interface PokemonMove {
+  move: NamedResource
+  version_group_details: PokemonMoveVersion[]
+}
+
 export interface PokemonSprites {
   front_default: string | null
   other: {
@@ -87,6 +98,7 @@ export interface Pokemon {
   types: PokemonTypeSlot[]
   stats: PokemonStat[]
   abilities: PokemonAbility[]
+  moves: PokemonMove[]
   sprites: PokemonSprites
   species: NamedResource
 }
@@ -111,10 +123,29 @@ export interface PokemonSpecies {
   is_mythical: boolean
   capture_rate: number
   color: NamedResource
+  growth_rate: NamedResource
   habitat: NamedResource | null
   generation: NamedResource
   evolves_from_species: NamedResource | null
   evolution_chain: ApiResource
   flavor_text_entries: FlavorTextEntry[]
   genera: Genus[]
+}
+
+export interface EvolutionDetail {
+  min_level: number | null
+  item: NamedResource | null
+  trigger: NamedResource
+}
+
+export interface ChainLink {
+  species: NamedResource
+  evolution_details: EvolutionDetail[]
+  evolves_to: ChainLink[]
+}
+
+/** GET /evolution-chain/{id} */
+export interface EvolutionChain {
+  id: number
+  chain: ChainLink
 }
