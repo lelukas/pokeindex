@@ -118,15 +118,3 @@ export interface PokemonSpecies {
   flavor_text_entries: FlavorTextEntry[]
   genera: Genus[]
 }
-
-export interface TypePokemonSlot {
-  slot: number
-  pokemon: NamedResource
-}
-
-/** GET /type/{id or name} */
-export interface PokemonTypeDetail {
-  id: number
-  name: PokemonTypeName
-  pokemon: TypePokemonSlot[]
-}

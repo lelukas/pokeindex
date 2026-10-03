@@ -2,7 +2,6 @@ import type {
   Pokemon,
   PokemonList,
   PokemonSpecies,
-  PokemonTypeDetail,
   TypeList,
 } from '@/types/pokeapi'
 import { get } from './client'
@@ -29,13 +28,9 @@ export const pokemonService = {
   },
 
   async getTypes(signal?: AbortSignal) {
-    const { results } = await get<TypeList>('/type', signal)
+    // The API pages /type with a default limit of 20, but there are 21 types.
+    const { results } = await get<TypeList>('/type?limit=100', signal)
     return results.filter((type) => !HIDDEN_TYPES.has(type.name))
-  },
-
-  /** Pokémon of one type. */
-  getByType(name: string, signal?: AbortSignal) {
-    return get<PokemonTypeDetail>(`/type/${name}`, signal)
   },
 
   /** The list endpoint only returns name and url; the id is the last path segment. */
