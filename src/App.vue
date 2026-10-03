@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
 import AppNavbar from '@/components/AppNavbar.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
+import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
 import PrimaryButton from '@/components/PrimaryButton.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
 import { usePokemonList } from '@/composables/usePokemonList'
+import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 
 const types = ref<string[]>([])
 const selectedTypes = ref<string[]>([])
+const selected = shallowRef<Pokemon | null>(null)
 
 // The filter only sees Pokémon that are already loaded: the list endpoint does
 // not return types, so they come from each Pokémon's detail.
@@ -42,7 +45,12 @@ onUnmounted(() => controller.abort())
     <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
 
     <div class="grid">
-      <PokemonCard v-for="p in visiblePokemon" :key="p.id" :pokemon="p" />
+      <PokemonCard
+        v-for="p in visiblePokemon"
+        :key="p.id"
+        :pokemon="p"
+        @select="selected = p"
+      />
     </div>
 
     <p v-if="selectedTypes.length && !visiblePokemon.length && !loading" class="message">
@@ -59,6 +67,8 @@ onUnmounted(() => controller.abort())
       </PrimaryButton>
     </div>
   </main>
+
+  <PokemonModal v-if="selected" :pokemon="selected" @close="selected = null" />
 </template>
 
 <style scoped>

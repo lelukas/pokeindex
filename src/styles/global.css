@@ -13,3 +13,8 @@ body {
   color: var(--color-on-canvas);
   background: var(--color-canvas);
 }
+
+/* Lock the page behind an open modal dialog. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
