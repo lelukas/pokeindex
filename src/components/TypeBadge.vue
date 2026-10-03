@@ -1,13 +1,18 @@
 <script setup lang="ts">
-defineProps<{
-  /** PokéAPI type name. Sets the label and the color (`--type-<name>`). */
-  type: string
-}>()
+withDefaults(
+  defineProps<{
+    /** PokéAPI type name. Sets the label and the color (`--type-<name>`). */
+    type: string
+    size?: 'sm' | 'md'
+  }>(),
+  { size: 'sm' },
+)
 </script>
 
 <template>
   <span
     class="type-badge"
+    :class="`type-badge--${size}`"
     :style="{ background: `var(--type-${type}, var(--color-on-surface-muted))` }"
   >
     {{ type }}
@@ -23,5 +28,12 @@ defineProps<{
   font-size: var(--font-size-xs);
   line-height: var(--line-height-xs);
   font-weight: var(--font-weight-semibold);
+}
+
+/* Same size as the filter tags. */
+.type-badge--md {
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
 }
 </style>
