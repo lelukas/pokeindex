@@ -41,7 +41,7 @@ Read the relevant spec before working in its area.
 | Spec                                 | Covers                                  | Status  |
 | ------------------------------------ | --------------------------------------- | ------- |
 | [specs/commits.md](specs/commits.md) | Commit messages, scope, and git rules   | Ready   |
-| `specs/css.md`                       | CSS conventions, tokens, responsiveness | Planned |
+| [specs/css.md](specs/css.md)         | CSS conventions, tokens, responsiveness | Ready   |
 
 ## Ground rules
 
