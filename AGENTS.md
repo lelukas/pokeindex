@@ -25,6 +25,7 @@ scripts/           Build scripts (token generation)
 src/
   api/             PokéAPI calls
   components/
+    pokemon-modal/ Pokémon details modal and its tabs
   composables/
   styles/
     tokens.ts      Single source of truth for design tokens
