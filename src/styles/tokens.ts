@@ -19,6 +19,8 @@ export const tokens = {
     'icon-height': '#60a5fa',       // Figma: Malibu
     'icon-weight': '#4ade80',       // Figma: Shamrock
     'icon-ability': '#facc15',      // Figma: Candlelight
+    'icon-hidden-ability': '#a890f0', // Figma: Portage
+    backdrop: 'rgb(0 0 0 / 0.5)',   // Not in the design · modal overlay
   },
 
   type: {
