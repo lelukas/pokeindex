@@ -1,11 +1,26 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
 import AppNavbar from '@/components/AppNavbar.vue'
+import PokemonCard from '@/components/PokemonCard.vue'
+import PrimaryButton from '@/components/PrimaryButton.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
+import { usePokemonList } from '@/composables/usePokemonList'
+
+const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 
 const types = ref<string[]>([])
 const selectedTypes = ref<string[]>([])
+
+// The filter only sees Pokémon that are already loaded: the list endpoint does
+// not return types, so they come from each Pokémon's detail.
+const visiblePokemon = computed(() =>
+  selectedTypes.value.length === 0
+    ? pokemon.value
+    : pokemon.value.filter((p) =>
+        p.types.some((slot) => selectedTypes.value.includes(slot.type.name)),
+      ),
+)
 
 const controller = new AbortController()
 
@@ -13,8 +28,8 @@ onMounted(async () => {
   try {
     const list = await pokemonService.getTypes(controller.signal)
     types.value = list.map((type) => type.name)
-  } catch (error) {
-    if (!controller.signal.aborted) console.error(error)
+  } catch (e) {
+    if (!controller.signal.aborted) console.error(e)
   }
 })
 
@@ -25,6 +40,24 @@ onUnmounted(() => controller.abort())
   <main class="app">
     <AppNavbar />
     <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
+
+    <div class="grid">
+      <PokemonCard v-for="p in visiblePokemon" :key="p.id" :pokemon="p" />
+    </div>
+
+    <p v-if="selectedTypes.length && !visiblePokemon.length && !loading" class="message">
+      No loaded Pokémon match the selected types.
+      <template v-if="hasMore">Load more to keep looking.</template>
+    </p>
+    <p v-if="error" class="message" role="alert">
+      Could not load Pokémon. Try again.
+    </p>
+
+    <div v-if="hasMore" class="load-more">
+      <PrimaryButton :disabled="loading" @click="loadMore">
+        Load More Pokémon
+      </PrimaryButton>
+    </div>
   </main>
 </template>
 
@@ -35,5 +68,19 @@ onUnmounted(() => controller.abort())
   flex-direction: column;
   gap: 3.3125rem; /* 53px */
   padding-block: var(--spacing-8);
+}
+
+.grid {
+  @mixin card-grid;
+}
+
+.message {
+  color: var(--color-on-surface-muted);
+  text-align: center;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
 }
 </style>
