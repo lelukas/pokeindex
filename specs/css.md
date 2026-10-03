@@ -221,14 +221,10 @@ Outside these cases, keep the `@media` nested in the selector.
 
 ## Mixins
 
-`src/styles/mixins.pcss` holds reusable layouts built on tokens and breakpoints. Use
-them before writing a layout by hand:
-
-| Mixin                | Use                                                  |
-| -------------------- | ---------------------------------------------------- |
-| `@mixin container;`  | Centered content with side padding per breakpoint    |
-| `@mixin split;`      | Stacked on mobile, two columns from `--md`           |
-| `@mixin grid 16rem;` | Fluid grid. The argument is the minimum column width |
+`src/styles/mixins.pcss` holds reusable layouts built on tokens and breakpoints. Check
+it before writing a layout by hand: each mixin has a comment saying what it does and
+how to call it. That file is the only documentation, so keep the comment up to date
+when you change a mixin.
 
 New mixins must use tokens and the generated breakpoints, and stay mobile-first.
 
