@@ -435,9 +435,10 @@ function onClick(event: MouseEvent) {
 
 .figure {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   flex: none;
   place-items: center;
-  block-size: 13.625rem; /* 218px */
+  block-size: 10rem;
 
   img {
     max-inline-size: 100%;
