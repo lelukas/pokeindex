@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "tokens": "tsx scripts/build-tokens.ts",
-    "dev": "npm run tokens && vite",
+    "dev": "npm run tokens && vite --host",
     "build": "npm run tokens && vue-tsc -b && vite build",
     "preview": "vite preview"
   },
