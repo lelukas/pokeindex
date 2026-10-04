@@ -67,9 +67,11 @@ const image = pokemon.sprites.other['official-artwork'].front_default
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 
-  &:hover {
-    border-color: var(--color-primary);
-    box-shadow: var(--shadow-card-hover);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-card-hover);
+    }
   }
 
   &:has(.select:focus-visible) {
