@@ -81,6 +81,7 @@ function onKeydown(event: KeyboardEvent) {
   line-height: var(--line-height-sm);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   &:focus-visible {
     outline: 2px solid var(--color-primary);

@@ -66,6 +66,7 @@ const image = pokemon.sprites.other['official-artwork'].front_default
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
+  -webkit-tap-highlight-color: transparent;
 
   @media (hover: hover) {
     &:hover {
