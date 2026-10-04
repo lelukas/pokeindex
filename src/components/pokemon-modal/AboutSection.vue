@@ -12,7 +12,7 @@ defineProps<{
 <template>
   <section class="section">
     <span class="icon" aria-hidden="true">
-      <component :is="icon" :size="20" />
+      <component :is="icon" />
     </span>
     <div class="content" :class="{ 'content--tight': tight }">
       <h3 class="title">{{ title }}</h3>
@@ -37,6 +37,7 @@ defineProps<{
   border-radius: var(--radius-md);
   background: var(--color-surface-muted);
   color: var(--color-primary);
+  font-size: var(--font-size-xl);
 }
 
 .content {

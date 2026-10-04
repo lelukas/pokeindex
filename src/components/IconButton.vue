@@ -19,7 +19,7 @@ withDefaults(
     type="button"
     :aria-label="label"
   >
-    <component :is="icon" :size="16" />
+    <component :is="icon" />
   </button>
 </template>
 
@@ -30,6 +30,7 @@ withDefaults(
   border: var(--border-width-1) solid var(--color-line);
   background: var(--color-surface);
   font: inherit;
+  font-size: var(--font-size-md);
   cursor: pointer;
 
   &:focus-visible {

@@ -250,7 +250,7 @@ function onClick(event: MouseEvent) {
       <h2 id="modal-title" class="title">Pokémon Details</h2>
 
       <button class="close" type="button" aria-label="Close" @click="requestClose">
-        <X :size="16" />
+        <X />
       </button>
 
       <section class="box summary">
@@ -272,7 +272,6 @@ function onClick(event: MouseEvent) {
                 :is="item.icon"
                 class="detail-icon"
                 :style="{ color: `var(--color-icon-${item.color})` }"
-                :size="16"
                 aria-hidden="true"
               />
               <div>
@@ -394,6 +393,7 @@ function onClick(event: MouseEvent) {
   border-radius: var(--radius-sm);
   background: none;
   color: inherit;
+  font-size: var(--font-size-md);
   opacity: 0.7;
   cursor: pointer;
 
@@ -502,5 +502,6 @@ function onClick(event: MouseEvent) {
 
 .detail-icon {
   flex: none;
+  font-size: var(--font-size-md);
 }
 </style>

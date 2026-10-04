@@ -10,7 +10,7 @@ defineProps<{ evolutions: EvolutionNode[] }>()
   <ol class="chain">
     <template v-for="step in evolutions" :key="step.id">
       <li v-if="step.condition" class="condition">
-        <ArrowRight :size="20" aria-hidden="true" />
+        <ArrowRight class="arrow" aria-hidden="true" />
         <span>{{ step.condition }}</span>
       </li>
       <li class="step">
@@ -91,5 +91,9 @@ defineProps<{ evolutions: EvolutionNode[] }>()
   line-height: var(--line-height-xs);
   text-align: center;
   text-transform: capitalize;
+}
+
+.arrow {
+  font-size: var(--font-size-xl);
 }
 </style>

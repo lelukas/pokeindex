@@ -29,3 +29,8 @@ body {
 body:has(dialog[open]:not([data-scroll-released])) {
   overflow: hidden;
 }
+
+:where(.lucide) {
+  inline-size: 1em;
+  block-size: 1em;
+}
