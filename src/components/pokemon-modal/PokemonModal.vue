@@ -46,6 +46,7 @@ const front = ref<HTMLElement>()
 const animating = ref(false)
 const scrollReleased = ref(false)
 let unlockTimer: ReturnType<typeof setTimeout> | undefined
+let openingAnimations: Animation[] = []
 let closingAnimations: Animation[] = []
 let closing = false
 
@@ -103,11 +104,38 @@ onMounted(() => {
   play(false)
 })
 
+/** Where each animated part is right now, in the same units the keyframes use. */
+function currentState(d: HTMLElement, f: HTMLElement, card: Element) {
+  const dialogStyle = getComputedStyle(d)
+  const move = new DOMMatrixReadOnly(dialogStyle.transform)
+  const turn = new DOMMatrixReadOnly(getComputedStyle(f).transform)
+  let angle = (Math.atan2(turn.m31, turn.m11) * 180) / Math.PI
+  if (angle < -90) angle += 360 // The spring can go a little past 180deg.
+
+  return {
+    dialog: {
+      width: dialogStyle.width,
+      height: dialogStyle.height,
+      transform: `translate(${move.m41}px, ${move.m42}px)`,
+    },
+    flip: { transform: `rotateY(${angle}deg)` },
+    backdrop: { opacity: getComputedStyle(d, '::backdrop').opacity },
+    content: { opacity: getComputedStyle(card).opacity },
+  }
+}
+
 async function play(reverse: boolean) {
   const d = dialog.value
   const f = flipper.value
   const card = front.value?.querySelector('.card')
   if (!d || !f || !card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // Closing before the opening ended: start from what is on screen, so nothing jumps.
+  const start = reverse && openingAnimations.some((a) => a.playState === 'running') ? currentState(d, f, card) : null
+  if (start) {
+    openingAnimations.forEach((a) => a.cancel())
+    openingAnimations = []
+  }
+
   const from = props.origin.getBoundingClientRect()
   const to = d.getBoundingClientRect()
   const dx = from.left + from.width / 2 - (to.left + to.width / 2)
@@ -115,6 +143,7 @@ async function play(reverse: boolean) {
   // Closing plays the keyframes backwards by swapping them: `direction: 'reverse'`
   // would also reverse the spring, putting its bounce at the start.
   const ordered = (frames: Keyframe[]) => (reverse ? [...frames].reverse() : frames)
+  const withStart = (frames: Keyframe[], current?: Keyframe) => (current ? [current, frames[1]] : frames)
   const options: KeyframeAnimationOptions = { duration: DURATION, easing: EASING, fill: 'both' }
   // Runs alongside the flip: out at the start when opening, back in at the end when closing.
   const fadeOptions: KeyframeAnimationOptions = {
@@ -141,24 +170,31 @@ async function play(reverse: boolean) {
 
   const running = [
     d.animate(
-      ordered([
-        {
-          width: `${from.width}px`,
-          height: `${from.height}px`,
-          transform: `translate(${dx}px, ${dy}px)`,
-        },
-        { width: `${to.width}px`, height: `${to.height}px`, transform: 'translate(0, 0)' },
-      ]),
+      withStart(
+        ordered([
+          {
+            width: `${from.width}px`,
+            height: `${from.height}px`,
+            transform: `translate(${dx}px, ${dy}px)`,
+          },
+          { width: `${to.width}px`, height: `${to.height}px`, transform: 'translate(0, 0)' },
+        ]),
+        start?.dialog,
+      ),
       options,
     ),
     f.animate(
-      ordered([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }]),
+      withStart(ordered([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }]), start?.flip),
       options,
     ),
-    d.animate(ordered([{ opacity: 0 }, { opacity: 1 }]), { ...options, pseudoElement: '::backdrop' }),
-    card.animate(ordered([{ opacity: 1 }, { opacity: 0 }]), fadeOptions),
+    d.animate(withStart(ordered([{ opacity: 0 }, { opacity: 1 }]), start?.backdrop), {
+      ...options,
+      pseudoElement: '::backdrop',
+    }),
+    card.animate(withStart(ordered([{ opacity: 1 }, { opacity: 0 }]), start?.content), fadeOptions),
   ]
   if (reverse) closingAnimations = running
+  else openingAnimations = running
 
   try {
     await Promise.all(running.map((a) => a.finished))
@@ -167,7 +203,9 @@ async function play(reverse: boolean) {
   }
 
   // Opening ends on the resting styles; closing holds its last frame until the dialog closes.
-  if (!reverse) {
+  // If it was closed meanwhile, the closing took over the dialog: leave it alone.
+  if (!reverse && !closing) {
+    openingAnimations = []
     running.forEach((a) => a.cancel())
     d.style.removeProperty('--final-width')
     d.style.removeProperty('--final-height')
