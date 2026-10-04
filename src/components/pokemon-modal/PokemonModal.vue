@@ -340,15 +340,10 @@ function onClick(event: MouseEvent) {
   backface-visibility: hidden;
 }
 
-/* The panel grows (it looks like the hovered card the click came from); the
-   card inside keeps its size, pinned to the top and centred horizontally, so
-   its content never spreads out. */
 .front {
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow:
-    inset 0 0 0 var(--border-width-1) var(--color-primary),
-    var(--shadow-card-hover);
+  box-shadow: var(--shadow-card);
 
   :deep(.card) {
     position: absolute;
