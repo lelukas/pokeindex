@@ -39,13 +39,17 @@ const FADE_DURATION = 200
 const FADE_IN_OFFSET = 350
 /** Closing: how many ms before the end of the flip the page can scroll again. */
 const SCROLL_UNLOCK_OFFSET = 500
+/** Opening: how many ms after the flip starts the stats begin to fill. */
+const STATS_START = 0
 
 const dialog = ref<HTMLDialogElement>()
 const flipper = ref<HTMLElement>()
 const front = ref<HTMLElement>()
 const animating = ref(false)
 const scrollReleased = ref(false)
+const statsPlay = ref(false)
 let unlockTimer: ReturnType<typeof setTimeout> | undefined
+let statsTimer: ReturnType<typeof setTimeout> | undefined
 let openingAnimations: Animation[] = []
 let closingAnimations: Animation[] = []
 let closing = false
@@ -54,6 +58,7 @@ let watchFrame = 0
 
 onBeforeUnmount(() => {
   clearTimeout(unlockTimer)
+  clearTimeout(statsTimer)
   cancelAnimationFrame(watchFrame)
 })
 
@@ -102,6 +107,7 @@ const details = computed(() => [
 onMounted(() => {
   dialog.value?.showModal()
   play(false)
+  statsTimer = setTimeout(() => (statsPlay.value = true), STATS_START)
 })
 
 /** Where each animated part is right now, in the same units the keyframes use. */
@@ -285,16 +291,18 @@ function onClick(event: MouseEvent) {
 
       <div class="box">
         <TabList v-model="tab" :tabs="TABS">
-          <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" />
-          <MovesTab v-else-if="tab === 'moves'" :pokemon="pokemon" />
-          <AboutTab
-            v-else
-            :pokemon="pokemon"
-            :species="species"
-            :evolutions="evolutions"
-            :loading="loading"
-            :error="error"
-          />
+          <KeepAlive>
+            <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" :play="statsPlay" />
+            <MovesTab v-else-if="tab === 'moves'" :pokemon="pokemon" />
+            <AboutTab
+              v-else
+              :pokemon="pokemon"
+              :species="species"
+              :evolutions="evolutions"
+              :loading="loading"
+              :error="error"
+            />
+          </KeepAlive>
         </TabList>
       </div>
       </div>
