@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Ruler, Scale, Star, X, Zap } from '@lucide/vue'
-import { computed, onMounted, ref, toRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
 import PokemonCard from '@/components/PokemonCard.vue'
 import AboutTab from '@/components/pokemon-modal/AboutTab.vue'
@@ -37,12 +37,40 @@ const { easing: EASING, duration: DURATION } = spring({ stiffness: 200, damping:
 const FADE_DURATION = 200
 /** Closing: how many ms before the end of the flip the content starts fading back in. */
 const FADE_IN_OFFSET = 350
+/** Closing: how many ms before the end of the flip the page can scroll again. */
+const SCROLL_UNLOCK_OFFSET = 500
 
 const dialog = ref<HTMLDialogElement>()
 const flipper = ref<HTMLElement>()
 const front = ref<HTMLElement>()
 const animating = ref(false)
+const scrollReleased = ref(false)
+let unlockTimer: ReturnType<typeof setTimeout> | undefined
+let closingAnimations: Animation[] = []
 let closing = false
+
+let watchFrame = 0
+
+onBeforeUnmount(() => {
+  clearTimeout(unlockTimer)
+  cancelAnimationFrame(watchFrame)
+})
+
+/**
+ * The closing flip aims at where the card was. If the card moves (the page was
+ * scrolled once the lock was released, or anything else shifted it), that spot is
+ * stale, so the animation ends right there. It checks the card itself every frame
+ * instead of listening for `scroll`, which does not cover every way it can move.
+ */
+function finishIfMoved(target: DOMRect) {
+  const now = props.origin.getBoundingClientRect()
+  if (now.left === target.left && now.top === target.top) {
+    watchFrame = requestAnimationFrame(() => finishIfMoved(target))
+    return
+  }
+  closingAnimations.forEach((a) => a.finish())
+}
+
 const tab = ref('stats')
 
 const { species, evolutions, loading, error } = usePokemonExtras(toRef(props, 'pokemon'))
@@ -103,8 +131,15 @@ async function play(reverse: boolean) {
   d.style.setProperty('--card-width', `${from.width}px`)
   d.style.setProperty('--card-height', `${from.height}px`)
   animating.value = true
+  if (reverse) {
+    unlockTimer = setTimeout(
+      () => (scrollReleased.value = true),
+      Math.max(0, DURATION - SCROLL_UNLOCK_OFFSET),
+    )
+    finishIfMoved(from)
+  }
 
-  const animations = [
+  const running = [
     d.animate(
       ordered([
         {
@@ -123,21 +158,23 @@ async function play(reverse: boolean) {
     d.animate(ordered([{ opacity: 0 }, { opacity: 1 }]), { ...options, pseudoElement: '::backdrop' }),
     card.animate(ordered([{ opacity: 1 }, { opacity: 0 }]), fadeOptions),
   ]
+  if (reverse) closingAnimations = running
 
   try {
-    await Promise.all(animations.map((a) => a.finished))
+    await Promise.all(running.map((a) => a.finished))
   } catch {
     return // Cancelled, the component went away mid-animation.
   }
 
   // Opening ends on the resting styles; closing holds its last frame until the dialog closes.
   if (!reverse) {
-    animations.forEach((a) => a.cancel())
+    running.forEach((a) => a.cancel())
     d.style.removeProperty('--final-width')
     d.style.removeProperty('--final-height')
     d.style.removeProperty('--card-width')
     d.style.removeProperty('--card-height')
   }
+  cancelAnimationFrame(watchFrame)
   animating.value = false
 }
 
@@ -158,6 +195,7 @@ function onClick(event: MouseEvent) {
     ref="dialog"
     class="modal"
     :class="{ 'modal--animating': animating }"
+    :data-scroll-released="scrollReleased || undefined"
     :style="{ '--modal-height': MODAL_HEIGHT }"
     aria-labelledby="modal-title"
     @click="onClick"

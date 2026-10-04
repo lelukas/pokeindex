@@ -24,7 +24,8 @@ body {
   background: var(--color-canvas);
 }
 
-/* Lock the page behind an open modal dialog. */
-body:has(dialog[open]) {
+/* Lock the page behind an open modal dialog, until the dialog asks to release it
+   (shortly before its closing animation ends). */
+body:has(dialog[open]:not([data-scroll-released])) {
   overflow: hidden;
 }
