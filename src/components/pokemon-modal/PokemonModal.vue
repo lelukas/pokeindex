@@ -434,11 +434,15 @@ function onClick(event: MouseEvent) {
 }
 
 .figure {
+  --size: 10rem;
+
   display: grid;
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   flex: none;
+  align-self: center;
   place-items: center;
-  block-size: 10rem;
+  inline-size: var(--size);
+  block-size: var(--size);
 
   img {
     max-inline-size: 100%;
@@ -447,7 +451,9 @@ function onClick(event: MouseEvent) {
   }
 
   @media (--md) {
-    inline-size: 12.5rem; /* 200px */
+    --size: 13.625rem; /* 218px */
+
+    align-self: auto;
   }
 }
 
