@@ -502,6 +502,10 @@ function onClick(event: MouseEvent) {
 
 .detail-icon {
   flex: none;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-2xl);
+
+  @media (--xl) {
+    font-size: var(--font-size-md);
+  }
 }
 </style>
