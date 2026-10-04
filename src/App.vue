@@ -14,6 +14,12 @@ const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 const types = ref<string[]>([])
 const selectedTypes = ref<string[]>([])
 const selected = shallowRef<Pokemon | null>(null)
+const origin = shallowRef<HTMLElement | null>(null)
+
+function select(p: Pokemon, card: HTMLElement) {
+  selected.value = p
+  origin.value = card
+}
 
 // The filter only sees Pokémon that are already loaded: the list endpoint does
 // not return types, so they come from each Pokémon's detail.
@@ -49,7 +55,8 @@ onUnmounted(() => controller.abort())
         v-for="p in visiblePokemon"
         :key="p.id"
         :pokemon="p"
-        @select="selected = p"
+        :hidden="selected?.id === p.id"
+        @select="select(p, $event)"
       />
     </div>
 
@@ -68,7 +75,12 @@ onUnmounted(() => controller.abort())
     </div>
   </main>
 
-  <PokemonModal v-if="selected" :pokemon="selected" @close="selected = null" />
+  <PokemonModal
+    v-if="selected && origin"
+    :pokemon="selected"
+    :origin="origin"
+    @close="selected = null"
+  />
 </template>
 
 <style scoped>

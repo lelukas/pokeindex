@@ -2,6 +2,7 @@
 import { Ruler, Scale, Star, X, Zap } from '@lucide/vue'
 import { computed, onMounted, ref, toRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
+import PokemonCard from '@/components/PokemonCard.vue'
 import AboutTab from '@/components/pokemon-modal/AboutTab.vue'
 import MovesTab from '@/components/pokemon-modal/MovesTab.vue'
 import StatsTab from '@/components/pokemon-modal/StatsTab.vue'
@@ -9,8 +10,13 @@ import TabList from '@/components/TabList.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
 import { usePokemonExtras } from '@/composables/usePokemonExtras'
 import type { Pokemon } from '@/types/pokeapi'
+import { spring } from '@/utils/spring'
 
-const props = defineProps<{ pokemon: Pokemon }>()
+const props = defineProps<{
+  pokemon: Pokemon
+  /** The card the modal flips out of, and back into when it closes. */
+  origin: HTMLElement
+}>()
 
 const emit = defineEmits<{
   /** The dialog closed, by the button, Escape or a click on the backdrop. */
@@ -23,7 +29,20 @@ const TABS = [
   { id: 'about', label: 'About' },
 ]
 
+/** Hardcoded for now: the modal is 600px wide and 789px tall (viewport permitting). */
+const MODAL_HEIGHT = '49.3125rem'
+/** Slightly underdamped: a small overshoot, then it settles. The duration is the settling time. */
+const { easing: EASING, duration: DURATION } = spring({ stiffness: 200, damping: 30 })
+/** The card's content fades out over the first FADE_DURATION of the flip. */
+const FADE_DURATION = 200
+/** Closing: how many ms before the end of the flip the content starts fading back in. */
+const FADE_IN_OFFSET = 350
+
 const dialog = ref<HTMLDialogElement>()
+const flipper = ref<HTMLElement>()
+const front = ref<HTMLElement>()
+const animating = ref(false)
+let closing = false
 const tab = ref('stats')
 
 const { species, evolutions, loading, error } = usePokemonExtras(toRef(props, 'pokemon'))
@@ -51,11 +70,93 @@ const details = computed(() => [
   { label: 'Hidden Ability', value: hiddenAbilities.value, icon: Star, color: 'hidden-ability' },
 ])
 
-onMounted(() => dialog.value?.showModal())
+onMounted(() => {
+  dialog.value?.showModal()
+  play(false)
+})
+
+/**
+ * Flips between the card and the modal. The dialog is the single animated
+ * container: it grows from the card's rect to its final rect while the flipper
+ * turns 180° around Y, swapping the card (front) for the modal (back).
+ */
+async function play(reverse: boolean) {
+  const d = dialog.value
+  const f = flipper.value
+  const card = front.value?.querySelector('.card')
+  if (!d || !f || !card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+console.log('easing', EASING)
+  const from = props.origin.getBoundingClientRect()
+  const to = d.getBoundingClientRect()
+  const dx = from.left + from.width / 2 - (to.left + to.width / 2)
+  const dy = from.top + from.height / 2 - (to.top + to.height / 2)
+  // Closing plays the keyframes backwards by swapping them: `direction: 'reverse'`
+  // would also reverse the spring, putting its bounce at the start.
+  const ordered = (frames: Keyframe[]) => (reverse ? [...frames].reverse() : frames)
+  const options: KeyframeAnimationOptions = { duration: DURATION, easing: EASING, fill: 'both' }
+  // Runs alongside the flip: out at the start when opening, back in at the end when closing.
+  const fadeOptions: KeyframeAnimationOptions = {
+    duration: FADE_DURATION,
+    easing: 'ease-out',
+    fill: 'both',
+    delay: reverse ? Math.max(0, DURATION - FADE_DURATION - FADE_IN_OFFSET) : 0,
+  }
+
+  // Both faces keep a fixed content size while the dialog grows, so neither reflows:
+  // the back at its final size, the front at the size of the card it came from.
+  d.style.setProperty('--final-width', `${to.width}px`)
+  d.style.setProperty('--final-height', `${to.height}px`)
+  d.style.setProperty('--card-width', `${from.width}px`)
+  d.style.setProperty('--card-height', `${from.height}px`)
+  animating.value = true
+
+  const animations = [
+    d.animate(
+      ordered([
+        {
+          width: `${from.width}px`,
+          height: `${from.height}px`,
+          transform: `translate(${dx}px, ${dy}px)`,
+        },
+        { width: `${to.width}px`, height: `${to.height}px`, transform: 'translate(0, 0)' },
+      ]),
+      options,
+    ),
+    f.animate(
+      ordered([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }]),
+      options,
+    ),
+    d.animate(ordered([{ opacity: 0 }, { opacity: 1 }]), { ...options, pseudoElement: '::backdrop' }),
+    card.animate(ordered([{ opacity: 1 }, { opacity: 0 }]), fadeOptions),
+  ]
+
+  try {
+    await Promise.all(animations.map((a) => a.finished))
+  } catch {
+    return // Cancelled, the component went away mid-animation.
+  }
+
+  // Opening ends on the resting styles; closing holds its last frame until the dialog closes.
+  if (!reverse) {
+    animations.forEach((a) => a.cancel())
+    d.style.removeProperty('--final-width')
+    d.style.removeProperty('--final-height')
+    d.style.removeProperty('--card-width')
+    d.style.removeProperty('--card-height')
+  }
+  animating.value = false
+}
+
+async function requestClose() {
+  if (closing) return
+  closing = true
+  await play(true)
+  dialog.value?.close()
+}
 
 /** The dialog fills the viewport only through its backdrop, so a click on itself is outside the content. */
 function onClick(event: MouseEvent) {
-  if (event.target === dialog.value) dialog.value.close()
+  if (event.target === dialog.value) requestClose()
 }
 </script>
 
@@ -63,60 +164,72 @@ function onClick(event: MouseEvent) {
   <dialog
     ref="dialog"
     class="modal"
+    :class="{ 'modal--animating': animating }"
+    :style="{ '--modal-height': MODAL_HEIGHT }"
     aria-labelledby="modal-title"
     @click="onClick"
+    @cancel.prevent="requestClose"
     @close="emit('close')"
   >
-    <h2 id="modal-title" class="title">Pokémon Details</h2>
-
-    <button class="close" type="button" aria-label="Close" @click="dialog?.close()">
-      <X :size="16" />
-    </button>
-
-    <section class="box summary">
-      <div class="figure">
-        <img :src="image" :alt="pokemon.name" />
+    <div ref="flipper" class="flipper">
+      <!-- Front: the card, a visual copy only. -->
+      <div ref="front" class="face front" inert aria-hidden="true">
+        <PokemonCard :pokemon="pokemon" />
       </div>
 
-      <div class="info">
-        <span class="number">{{ number }}</span>
-        <h3 class="name">{{ pokemon.name }}</h3>
+      <div class="face back">
+      <h2 id="modal-title" class="title">Pokémon Details</h2>
 
-        <div class="types">
-          <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" size="md" />
+      <button class="close" type="button" aria-label="Close" @click="requestClose">
+        <X :size="16" />
+      </button>
+
+      <section class="box summary">
+        <div class="figure">
+          <img :src="image" :alt="pokemon.name" />
         </div>
 
-        <dl class="details">
-          <div v-for="item in details" :key="item.label" class="detail">
-            <component
-              :is="item.icon"
-              class="detail-icon"
-              :style="{ color: `var(--color-icon-${item.color})` }"
-              :size="16"
-              aria-hidden="true"
-            />
-            <div>
-              <dt>{{ item.label }}</dt>
-              <dd>{{ item.value }}</dd>
-            </div>
-          </div>
-        </dl>
-      </div>
-    </section>
+        <div class="info">
+          <span class="number">{{ number }}</span>
+          <h3 class="name">{{ pokemon.name }}</h3>
 
-    <div class="box">
-      <TabList v-model="tab" :tabs="TABS">
-        <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" />
-        <MovesTab v-else-if="tab === 'moves'" :pokemon="pokemon" />
-        <AboutTab
-          v-else
-          :pokemon="pokemon"
-          :species="species"
-          :evolutions="evolutions"
-          :loading="loading"
-          :error="error"
-        />
-      </TabList>
+          <div class="types">
+            <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" size="md" />
+          </div>
+
+          <dl class="details">
+            <div v-for="item in details" :key="item.label" class="detail">
+              <component
+                :is="item.icon"
+                class="detail-icon"
+                :style="{ color: `var(--color-icon-${item.color})` }"
+                :size="16"
+                aria-hidden="true"
+              />
+              <div>
+                <dt>{{ item.label }}</dt>
+                <dd>{{ item.value }}</dd>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="box">
+        <TabList v-model="tab" :tabs="TABS">
+          <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" />
+          <MovesTab v-else-if="tab === 'moves'" :pokemon="pokemon" />
+          <AboutTab
+            v-else
+            :pokemon="pokemon"
+            :species="species"
+            :evolutions="evolutions"
+            :loading="loading"
+            :error="error"
+          />
+        </TabList>
+      </div>
+      </div>
     </div>
   </dialog>
 </template>
@@ -124,25 +237,80 @@ function onClick(event: MouseEvent) {
 <style scoped>
 .modal {
   inline-size: min(37.5rem, calc(100% - var(--spacing-8))); /* 600px */
-  max-block-size: calc(100dvh - var(--spacing-8));
+  block-size: min(var(--modal-height), calc(100dvh - var(--spacing-8)));
   margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--color-on-surface);
+  perspective: 100rem;
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
+}
+
+/* Own compositor layer, only while it moves. */
+.modal--animating,
+.modal--animating .flipper {
+  will-change: transform;
+}
+
+/* Rests on the back face: the flip animates from the card (0deg) to here. */
+.flipper {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* The panel grows (it looks like the hovered card the click came from); the
+   card inside keeps its size, pinned to the top and centred horizontally, so
+   its content never spreads out. */
+.front {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow:
+    inset 0 0 0 var(--border-width-1) var(--color-primary),
+    var(--shadow-card-hover);
+
+  :deep(.card) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    inline-size: var(--card-width, 100%);
+    block-size: var(--card-height, 100%);
+    translate: -50% 0;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+.back {
+  inset: auto;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--final-width, 100%);
+  block-size: var(--final-height, 100%);
+  /* One `transform`: the minifier drops a `translate` declared next to it. */
+  transform: translate(-50%, -50%) rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
   padding: var(--spacing-6);
   overflow-y: auto;
   border: var(--border-width-1) solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  color: var(--color-on-surface);
   box-shadow: var(--shadow-modal);
-
-  &::backdrop {
-    background: var(--color-backdrop);
-  }
-
-  &[open] {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-4);
-  }
 }
 
 .title {

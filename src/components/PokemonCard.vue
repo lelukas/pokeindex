@@ -1,29 +1,35 @@
 <script setup lang="ts">
 import { Plus } from '@lucide/vue'
+import { ref } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
 import type { Pokemon } from '@/types/pokeapi'
 
-const { pokemon } = defineProps<{ pokemon: Pokemon }>()
+const { pokemon, hidden = false } = defineProps<{
+  pokemon: Pokemon
+  /** Keeps the layout but hides the card, while a copy of it is animating elsewhere. */
+  hidden?: boolean
+}>()
 
-defineEmits<{
-  /** The card was activated (name button or anywhere on the card). */
-  select: []
+const emit = defineEmits<{
+  /** The card was activated (name button or anywhere on the card). Carries the card element. */
+  select: [card: HTMLElement]
   /** The add to team button was clicked. */
   add: []
 }>()
 
+const card = ref<HTMLElement>()
 const number = `#${String(pokemon.id).padStart(3, '0')}`
 const image = pokemon.sprites.other['official-artwork'].front_default
 </script>
 
 <template>
-  <article class="card">
+  <article ref="card" class="card" :class="{ 'card--hidden': hidden }">
     <header class="header">
       <h3 class="name">
         <!-- Stretched over the whole card so the card is one click target
              without nesting the add button inside another button. -->
-        <button class="select" type="button" @click="$emit('select')">
+        <button class="select" type="button" @click="emit('select', card!)">
           {{ pokemon.name }}
         </button>
       </h3>
@@ -43,7 +49,7 @@ const image = pokemon.sprites.other['official-artwork'].front_default
         label="Add to team"
         :icon="Plus"
         shape="round"
-        @click="$emit('add')"
+        @click="emit('add')"
       />
     </footer>
   </article>
@@ -70,6 +76,10 @@ const image = pokemon.sprites.other['official-artwork'].front_default
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
+}
+
+.card--hidden {
+  visibility: hidden;
 }
 
 .header {
