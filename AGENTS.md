@@ -33,6 +33,7 @@ src/
     mixins.pcss    Reusable layout mixins
     generated/     Build output. Gitignored, never edit by hand
   types/
+  utils/           Small helpers
 ```
 
 ## Specs
