@@ -75,17 +75,11 @@ onMounted(() => {
   play(false)
 })
 
-/**
- * Flips between the card and the modal. The dialog is the single animated
- * container: it grows from the card's rect to its final rect while the flipper
- * turns 180° around Y, swapping the card (front) for the modal (back).
- */
 async function play(reverse: boolean) {
   const d = dialog.value
   const f = flipper.value
   const card = front.value?.querySelector('.card')
   if (!d || !f || !card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-console.log('easing', EASING)
   const from = props.origin.getBoundingClientRect()
   const to = d.getBoundingClientRect()
   const dx = from.left + from.width / 2 - (to.left + to.width / 2)
@@ -154,7 +148,6 @@ async function requestClose() {
   dialog.value?.close()
 }
 
-/** The dialog fills the viewport only through its backdrop, so a click on itself is outside the content. */
 function onClick(event: MouseEvent) {
   if (event.target === dialog.value) requestClose()
 }
