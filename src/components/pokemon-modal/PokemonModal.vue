@@ -47,7 +47,7 @@ const { isFavorite } = useFavorites()
 
 const dialog = ref<HTMLDialogElement>()
 const flipper = ref<HTMLElement>()
-const front = ref<HTMLElement>()
+const frontContent = ref<HTMLElement>()
 const animating = ref(false)
 const scrollReleased = ref(false)
 const statsPlay = ref(false)
@@ -136,7 +136,7 @@ function currentState(d: HTMLElement, f: HTMLElement, card: Element) {
 async function play(reverse: boolean) {
   const d = dialog.value
   const f = flipper.value
-  const card = front.value?.querySelector('.card')
+  const card = frontContent.value
   if (!d || !f || !card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   // Closing before the opening ended: start from what is on screen, so nothing jumps.
   const start = reverse && openingAnimations.some((a) => a.playState === 'running') ? currentState(d, f, card) : null
@@ -251,8 +251,10 @@ function onClick(event: MouseEvent) {
   >
     <div ref="flipper" class="flipper">
       <!-- Front: the card, a visual copy only. -->
-      <div ref="front" class="face front" inert aria-hidden="true">
-        <PokemonCard :pokemon="pokemon" :favorite="isFavorite(pokemon.id)" />
+      <div class="face front" inert aria-hidden="true">
+        <div ref="frontContent" class="front-content">
+          <PokemonCard :pokemon="pokemon" :favorite="isFavorite(pokemon.id)" />
+        </div>
       </div>
 
       <div class="face back">
@@ -355,13 +357,19 @@ function onClick(event: MouseEvent) {
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 
-  :deep(.card) {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 50%;
-    inline-size: var(--card-width, 100%);
-    block-size: var(--card-height, 100%);
-    translate: -50% 0;
+}
+
+.front-content {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--card-width, 100%);
+  block-size: var(--card-height, 100%);
+  translate: -50% 0;
+
+  > :deep(*) {
+    inline-size: 100%;
+    block-size: 100%;
     border-color: transparent;
     background: none;
     box-shadow: none;
