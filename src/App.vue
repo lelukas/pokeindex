@@ -32,15 +32,17 @@ function select(p: Pokemon, card: HTMLElement) {
   origin.value = card
 }
 
+function matchesSelectedTypes(p: Pokemon) {
+  return (
+    selectedTypes.value.length === 0 ||
+    p.types.some((slot) => selectedTypes.value.includes(slot.type.name))
+  )
+}
+
 // The filter only sees Pokémon that are already loaded: the list endpoint does
 // not return types, so they come from each Pokémon's detail.
-const visiblePokemon = computed(() =>
-  selectedTypes.value.length === 0
-    ? pokemon.value
-    : pokemon.value.filter((p) =>
-        p.types.some((slot) => selectedTypes.value.includes(slot.type.name)),
-      ),
-)
+const visiblePokemon = computed(() => pokemon.value.filter(matchesSelectedTypes))
+const visibleFavorites = computed(() => favorites.value.filter(matchesSelectedTypes))
 
 const controller = new AbortController()
 
@@ -60,9 +62,9 @@ onUnmounted(() => controller.abort())
   <main class="app">
     <AppNavbar :showing-favorites="showingFavorites" @toggle-favorites="showingFavorites = !showingFavorites" />
 
-    <template v-if="!showingFavorites">
-      <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
+    <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
 
+    <template v-if="!showingFavorites">
       <div class="grid">
         <PokemonCard
           v-for="p in visiblePokemon"
@@ -93,7 +95,7 @@ onUnmounted(() => controller.abort())
     <template v-else>
       <div v-if="favoriteIds.length" class="list">
         <FavoriteRow
-          v-for="p in favorites"
+          v-for="p in visibleFavorites"
           :key="p.id"
           :pokemon="p"
           :hidden="selected?.id === p.id"
@@ -102,6 +104,12 @@ onUnmounted(() => controller.abort())
         />
       </div>
 
+      <p
+        v-if="favoriteIds.length && selectedTypes.length && !visibleFavorites.length && !favoritesLoading"
+        class="message"
+      >
+        No Pokémons found for the selected types.
+      </p>
       <p v-if="favoritesLoading" class="message">Loading favorites…</p>
       <p v-if="favoritesError" class="message" role="alert">
         Could not load some favorites. Try again.
