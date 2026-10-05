@@ -7,15 +7,17 @@ withDefaults(
     label: string
     icon: LucideIcon
     shape?: 'square' | 'round'
+    /** `primary` is filled blue; `secondary` is outlined. */
+    variant?: 'primary' | 'secondary'
   }>(),
-  { shape: 'square' },
+  { shape: 'square', variant: 'secondary' },
 )
 </script>
 
 <template>
   <button
     class="icon-button"
-    :class="`icon-button--${shape}`"
+    :class="[`icon-button--${shape}`, `icon-button--${variant}`]"
     type="button"
     :aria-label="label"
   >
@@ -28,7 +30,6 @@ withDefaults(
   display: grid;
   place-items: center;
   border: var(--border-width-1) solid var(--color-line);
-  background: var(--color-surface);
   font: inherit;
   font-size: var(--font-size-md);
   cursor: pointer;
@@ -44,29 +45,46 @@ withDefaults(
   }
 }
 
-/* Mode toggle: ink icon that turns blue on hover. */
 .icon-button--square {
   inline-size: 2.5rem; /* 40px */
   block-size: 2.5rem;
   border-radius: var(--radius-md);
+}
+
+.icon-button--round {
+  inline-size: 1.75rem; /* 28px */
+  block-size: 1.75rem;
+  border-radius: var(--radius-full);
+}
+
+/* Ink icon that turns blue on hover. */
+.icon-button--secondary {
+  background: var(--color-surface);
   color: var(--color-ink);
 
   &:hover:not(:disabled) {
     background: var(--color-surface-muted);
     color: var(--color-primary);
   }
+
+  /* Blue icon, and the border turns blue on hover. */
+  &.icon-button--round {
+    color: var(--color-primary);
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary);
+    }
+  }
 }
 
-/* Add to team: blue icon, and the border turns blue on hover. */
-.icon-button--round {
-  inline-size: 1.75rem; /* 28px */
-  block-size: 1.75rem;
-  border-radius: var(--radius-full);
-  color: var(--color-primary);
+.icon-button--primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 
   &:hover:not(:disabled) {
-    background: var(--color-surface-muted);
-    border-color: var(--color-primary);
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
   }
 }
 </style>
