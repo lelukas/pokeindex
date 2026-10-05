@@ -78,7 +78,7 @@ onUnmounted(() => controller.abort())
       </div>
 
       <p v-if="selectedTypes.length && !visiblePokemon.length && !loading" class="message">
-        No loaded Pokémon match the selected types.
+        No Pokémons found for the selected types.
         <template v-if="hasMore">Load more to keep looking.</template>
       </p>
       <p v-if="error" class="message" role="alert">
