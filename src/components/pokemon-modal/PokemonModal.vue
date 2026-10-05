@@ -2,6 +2,7 @@
 import { Ruler, Scale, Star, X, Zap } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
+import FavoriteRow from '@/components/FavoriteRow.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import AboutTab from '@/components/pokemon-modal/AboutTab.vue'
 import MovesTab from '@/components/pokemon-modal/MovesTab.vue'
@@ -13,11 +14,16 @@ import { usePokemonExtras } from '@/composables/usePokemonExtras'
 import type { Pokemon } from '@/types/pokeapi'
 import { spring } from '@/utils/spring'
 
-const props = defineProps<{
-  pokemon: Pokemon
-  /** The card the modal flips out of, and back into when it closes. */
-  origin: HTMLElement
-}>()
+const props = withDefaults(
+  defineProps<{
+    pokemon: Pokemon
+    /** The card or row the modal flips out of, and back into when it closes. */
+    origin: HTMLElement
+    /** What the origin is, so the front face shows a copy of the same thing. */
+    variant?: 'card' | 'row'
+  }>(),
+  { variant: 'card' },
+)
 
 const emit = defineEmits<{
   /** The dialog closed, by the button, Escape or a click on the backdrop. */
@@ -250,10 +256,11 @@ function onClick(event: MouseEvent) {
     @close="emit('close')"
   >
     <div ref="flipper" class="flipper">
-      <!-- Front: the card, a visual copy only. -->
+      <!-- Front: the card or row, a visual copy only. -->
       <div class="face front" inert aria-hidden="true">
         <div ref="frontContent" class="front-content">
-          <PokemonCard :pokemon="pokemon" :favorite="isFavorite(pokemon.id)" />
+          <FavoriteRow v-if="variant === 'row'" :pokemon="pokemon" />
+          <PokemonCard v-else :pokemon="pokemon" :favorite="isFavorite(pokemon.id)" />
         </div>
       </div>
 

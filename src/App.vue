@@ -3,16 +3,24 @@ import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
 import AppButton from '@/components/AppButton.vue'
 import AppNavbar from '@/components/AppNavbar.vue'
+import FavoriteRow from '@/components/FavoriteRow.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
+import { useFavoritePokemon } from '@/composables/useFavoritePokemon'
 import { useFavorites } from '@/composables/useFavorites'
 import { usePokemonList } from '@/composables/usePokemonList'
 import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 
-const { isFavorite, toggle } = useFavorites()
+const { ids: favoriteIds, isFavorite, toggle, remove } = useFavorites()
+const showingFavorites = ref(false)
+const {
+  pokemon: favorites,
+  loading: favoritesLoading,
+  error: favoritesError,
+} = useFavoritePokemon(pokemon, showingFavorites)
 
 const types = ref<string[]>([])
 const selectedTypes = ref<string[]>([])
@@ -50,40 +58,67 @@ onUnmounted(() => controller.abort())
 
 <template>
   <main class="app">
-    <AppNavbar />
-    <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
+    <AppNavbar :showing-favorites="showingFavorites" @toggle-favorites="showingFavorites = !showingFavorites" />
 
-    <div class="grid">
-      <PokemonCard
-        v-for="p in visiblePokemon"
-        :key="p.id"
-        :pokemon="p"
-        :favorite="isFavorite(p.id)"
-        :hidden="selected?.id === p.id"
-        @select="select(p, $event)"
-        @toggle-favorite="toggle(p.id)"
-      />
-    </div>
+    <template v-if="!showingFavorites">
+      <TypeFilter v-if="types.length" v-model="selectedTypes" :types="types" />
 
-    <p v-if="selectedTypes.length && !visiblePokemon.length && !loading" class="message">
-      No loaded Pokémon match the selected types.
-      <template v-if="hasMore">Load more to keep looking.</template>
-    </p>
-    <p v-if="error" class="message" role="alert">
-      Could not load Pokémon. Try again.
-    </p>
+      <div class="grid">
+        <PokemonCard
+          v-for="p in visiblePokemon"
+          :key="p.id"
+          :pokemon="p"
+          :favorite="isFavorite(p.id)"
+          :hidden="selected?.id === p.id"
+          @select="select(p, $event)"
+          @toggle-favorite="toggle(p.id)"
+        />
+      </div>
 
-    <div v-if="hasMore" class="load-more">
-      <AppButton :disabled="loading" @click="loadMore">
-        Load More Pokémon
-      </AppButton>
-    </div>
+      <p v-if="selectedTypes.length && !visiblePokemon.length && !loading" class="message">
+        No loaded Pokémon match the selected types.
+        <template v-if="hasMore">Load more to keep looking.</template>
+      </p>
+      <p v-if="error" class="message" role="alert">
+        Could not load Pokémon. Try again.
+      </p>
+
+      <div v-if="hasMore" class="load-more">
+        <AppButton :disabled="loading" @click="loadMore">
+          Load More Pokémon
+        </AppButton>
+      </div>
+    </template>
+
+    <template v-else>
+      <div v-if="favoriteIds.length" class="list">
+        <FavoriteRow
+          v-for="p in favorites"
+          :key="p.id"
+          :pokemon="p"
+          :hidden="selected?.id === p.id"
+          @select="select(p, $event)"
+          @remove="remove(p.id)"
+        />
+      </div>
+
+      <p v-if="favoritesLoading" class="message">Loading favorites…</p>
+      <p v-if="favoritesError" class="message" role="alert">
+        Could not load some favorites. Try again.
+      </p>
+
+      <div v-if="!favoriteIds.length" class="empty">
+        <p class="message">You have no favorite Pokémon yet.</p>
+        <AppButton @click="showingFavorites = false">See All Pokémons</AppButton>
+      </div>
+    </template>
   </main>
 
   <PokemonModal
     v-if="selected && origin"
     :pokemon="selected"
     :origin="origin"
+    :variant="showingFavorites ? 'row' : 'card'"
     @close="selected = null"
   />
 </template>
@@ -99,6 +134,19 @@ onUnmounted(() => controller.abort())
 
 .grid {
   @mixin card-grid;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
 }
 
 .message {
