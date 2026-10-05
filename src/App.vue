@@ -137,6 +137,7 @@ onUnmounted(() => controller.abort())
   display: flex;
   flex-direction: column;
   gap: 3.3125rem; /* 53px */
+  min-block-size: 100dvh;
   padding-block: var(--spacing-8);
 }
 
