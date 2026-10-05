@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
+import AppButton from '@/components/AppButton.vue'
 import AppNavbar from '@/components/AppNavbar.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
-import PrimaryButton from '@/components/PrimaryButton.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
 import { usePokemonList } from '@/composables/usePokemonList'
 import type { Pokemon } from '@/types/pokeapi'
@@ -69,9 +69,9 @@ onUnmounted(() => controller.abort())
     </p>
 
     <div v-if="hasMore" class="load-more">
-      <PrimaryButton :disabled="loading" @click="loadMore">
+      <AppButton :disabled="loading" @click="loadMore">
         Load More Pokémon
-      </PrimaryButton>
+      </AppButton>
     </div>
   </main>
 
