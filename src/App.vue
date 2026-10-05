@@ -6,10 +6,13 @@ import AppNavbar from '@/components/AppNavbar.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
+import { useFavorites } from '@/composables/useFavorites'
 import { usePokemonList } from '@/composables/usePokemonList'
 import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
+
+const { isFavorite, toggle } = useFavorites()
 
 const types = ref<string[]>([])
 const selectedTypes = ref<string[]>([])
@@ -55,8 +58,10 @@ onUnmounted(() => controller.abort())
         v-for="p in visiblePokemon"
         :key="p.id"
         :pokemon="p"
+        :favorite="isFavorite(p.id)"
         :hidden="selected?.id === p.id"
         @select="select(p, $event)"
+        @toggle-favorite="toggle(p.id)"
       />
     </div>
 

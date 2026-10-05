@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { Plus } from '@lucide/vue'
+import { Minus, Plus } from '@lucide/vue'
 import { ref } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
 import type { Pokemon } from '@/types/pokeapi'
 
-const { pokemon, hidden = false } = defineProps<{
+const { pokemon, hidden = false, favorite = false } = defineProps<{
   pokemon: Pokemon
+  favorite?: boolean
   /** Keeps the layout but hides the card, while a copy of it is animating elsewhere. */
   hidden?: boolean
 }>()
@@ -14,8 +15,8 @@ const { pokemon, hidden = false } = defineProps<{
 const emit = defineEmits<{
   /** The card was activated (name button or anywhere on the card). Carries the card element. */
   select: [card: HTMLElement]
-  /** The add to team button was clicked. */
-  add: []
+  /** The favorite button was clicked. */
+  toggleFavorite: []
 }>()
 
 const card = ref<HTMLElement>()
@@ -45,11 +46,12 @@ const image = pokemon.sprites.other['official-artwork'].front_default
         <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" />
       </div>
       <IconButton
-        class="add"
-        label="Add to team"
-        :icon="Plus"
+        class="favorite"
+        :label="favorite ? 'Remove from favorites' : 'Add to favorites'"
+        :icon="favorite ? Minus : Plus"
         shape="round"
-        @click="emit('add')"
+        :variant="favorite ? 'primary' : 'secondary'"
+        @click="emit('toggleFavorite')"
       />
     </footer>
   </article>
@@ -152,7 +154,7 @@ const image = pokemon.sprites.other['official-artwork'].front_default
 }
 
 /* Above the stretched select button. */
-.add {
+.favorite {
   position: relative;
 }
 </style>

@@ -8,6 +8,7 @@ import MovesTab from '@/components/pokemon-modal/MovesTab.vue'
 import StatsTab from '@/components/pokemon-modal/StatsTab.vue'
 import TabList from '@/components/TabList.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
+import { useFavorites } from '@/composables/useFavorites'
 import { usePokemonExtras } from '@/composables/usePokemonExtras'
 import type { Pokemon } from '@/types/pokeapi'
 import { spring } from '@/utils/spring'
@@ -41,6 +42,8 @@ const FADE_IN_OFFSET = 350
 const SCROLL_UNLOCK_OFFSET = 500
 /** Opening: how many ms after the flip starts the stats begin to fill. */
 const STATS_START = 0
+
+const { isFavorite } = useFavorites()
 
 const dialog = ref<HTMLDialogElement>()
 const flipper = ref<HTMLElement>()
@@ -249,7 +252,7 @@ function onClick(event: MouseEvent) {
     <div ref="flipper" class="flipper">
       <!-- Front: the card, a visual copy only. -->
       <div ref="front" class="face front" inert aria-hidden="true">
-        <PokemonCard :pokemon="pokemon" />
+        <PokemonCard :pokemon="pokemon" :favorite="isFavorite(pokemon.id)" />
       </div>
 
       <div class="face back">
