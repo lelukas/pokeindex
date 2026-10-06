@@ -2,11 +2,11 @@
 import { X } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import IconButton from '@/components/IconButton.vue'
-import AboutTab from '@/components/pokemon-modal/AboutTab.vue'
-import MovesTab from '@/components/pokemon-modal/MovesTab.vue'
-import StatsTab from '@/components/pokemon-modal/StatsTab.vue'
-import TabList from '@/components/TabList.vue'
-import { usePokemonExtras } from '@/composables/usePokemonExtras'
+import { usePokemonExtras } from '@/components/modals/composables/usePokemonExtras'
+import AboutTab from '@/components/modals/default/AboutTab.vue'
+import MovesTab from '@/components/modals/default/MovesTab.vue'
+import StatsTab from '@/components/modals/default/StatsTab.vue'
+import TabList from '@/components/modals/TabList.vue'
 import type { Pokemon } from '@/types/pokeapi'
 
 const props = defineProps<{ pokemon: Pokemon }>()

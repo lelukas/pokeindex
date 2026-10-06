@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
 import { pokemonService } from '@/api/pokemonService'
-import type { EvolutionNode } from '@/composables/usePokemonExtras'
+import type { EvolutionNode } from '@/components/modals/composables/usePokemonExtras'
 
 defineProps<{ evolutions: EvolutionNode[] }>()
 </script>

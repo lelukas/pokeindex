@@ -2,11 +2,11 @@
 import { BookOpen, Dumbbell, GitBranch, Ruler, Sparkles, Tag } from '@lucide/vue'
 import { computed } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
-import AboutSection from '@/components/pokemon-modal/AboutSection.vue'
-import EvolutionChain from '@/components/pokemon-modal/EvolutionChain.vue'
+import type { EvolutionNode } from '@/components/modals/composables/usePokemonExtras'
+import AboutSection from '@/components/modals/default/AboutSection.vue'
+import EvolutionChain from '@/components/modals/default/EvolutionChain.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
 import { useTheme } from '@/composables/useTheme'
-import type { EvolutionNode } from '@/composables/usePokemonExtras'
 import type { Pokemon, PokemonSpecies } from '@/types/pokeapi'
 
 const { pokemon, species, evolutions, loading, error } = defineProps<{

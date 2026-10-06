@@ -4,9 +4,9 @@ import { pokemonService } from '@/api/pokemonService'
 import AppButton from '@/components/AppButton.vue'
 import AppNavbar from '@/components/AppNavbar.vue'
 import FavoriteRow from '@/components/FavoriteRow.vue'
+import DefaultModal from '@/components/modals/default/DefaultModal.vue'
+import SwordModal from '@/components/modals/sword/SwordModal.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
-import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
-import PokemonModalSword from '@/components/pokemon-modal-sword/PokemonModalSword.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
 import { useFavoritePokemon } from '@/composables/useFavoritePokemon'
 import { useFavorites } from '@/composables/useFavorites'
@@ -127,8 +127,8 @@ onUnmounted(() => controller.abort())
     </template>
   </main>
 
-  <PokemonModalSword v-if="selected && !flips" :pokemon="selected" @close="selected = null" />
-  <PokemonModal
+  <SwordModal v-if="selected && !flips" :pokemon="selected" @close="selected = null" />
+  <DefaultModal
     v-else-if="selected && origin"
     :pokemon="selected"
     :origin="origin"
