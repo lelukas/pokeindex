@@ -129,6 +129,9 @@ export const themes = {
     color: {
       primary: '#000000',                 // Card hover border, buttons, focus
       'surface-muted': '#ebece9',         // Card header and footer, tablist, bar track
+      'line-muted': '#e2e2e2',            // Divider between the labels of a table
+      accent: '#e63948',                  // Dialog front stripe
+      'accent-dark': '#ca2d39',           // Dialog back stripe
       'primary-hover': '#404040',
       'type-shade': 'rgb(0 0 0 / 0.45)',  // Darker half of a type badge
     },
