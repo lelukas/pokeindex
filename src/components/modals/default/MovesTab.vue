@@ -53,41 +53,4 @@ const moves = computed(() => pokemonService.getLevelUpMoves(pokemon))
 .empty {
   color: var(--color-on-surface-muted);
 }
-
-/* Sword: a table. The move names are the first column, on the page's gray, and the levels the second, on white. */
-[data-theme='sword'] .moves {
-  gap: 0;
-}
-
-[data-theme='sword'] .title {
-  padding: var(--spacing-3) var(--spacing-4);
-}
-
-[data-theme='sword'] .list {
-  display: flex;
-  flex-direction: column;
-}
-
-[data-theme='sword'] .item {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  padding: 0;
-  border: 0;
-  font-size: var(--font-size-sm);
-  text-transform: capitalize;
-
-  > span {
-    padding: var(--spacing-3) var(--spacing-4);
-  }
-
-  > span:first-child {
-    border-block-end: var(--border-width-2) solid var(--color-line-muted);
-  }
-}
-
-[data-theme='sword'] .level {
-  background: var(--color-surface);
-  color: var(--color-on-surface);
-  text-align: end;
-}
 </style>

@@ -96,9 +96,4 @@ defineProps<{ evolutions: EvolutionNode[] }>()
 .arrow {
   font-size: var(--font-size-xl);
 }
-
-[data-theme='sword'] .chain {
-  padding: var(--spacing-3) var(--spacing-4);
-  background: var(--color-surface);
-}
 </style>
