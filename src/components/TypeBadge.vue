@@ -1,19 +1,21 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{
-    /** PokéAPI type name. Sets the label and the color (`--type-<name>`). */
-    type: string
-    size?: 'sm' | 'md'
-  }>(),
-  { size: 'sm' },
-)
+import { typeIconUrl } from '@/utils/typeIcon'
+
+const { type, size = 'sm' } = defineProps<{
+  /** PokéAPI type name. Sets the label and the color (`--type-<name>`). */
+  type: string
+  size?: 'sm' | 'md'
+}>()
 </script>
 
 <template>
   <span
     class="type-badge"
     :class="`type-badge--${size}`"
-    :style="{ background: `var(--type-${type}, var(--color-on-surface-muted))` }"
+    :style="{
+      background: `var(--type-${type}, var(--color-on-surface-muted))`,
+      '--type-icon': typeIconUrl(type),
+    }"
   >
     {{ type }}
   </span>
@@ -35,5 +37,54 @@ withDefaults(
   padding: var(--spacing-1) var(--spacing-3);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-sm);
+}
+
+[data-theme='sword'] .type-badge {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  block-size: 1.5rem; /* 24px */
+  padding-inline: 2.25rem 0.625rem;
+  border: 0;
+  border-radius: 0;
+  text-transform: uppercase;
+
+  /* The darker half on the right, cut at a slant. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline: 1.5rem 0;
+    background: var(--color-type-shade);
+    clip-path: polygon(0.5rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.125rem;
+    inline-size: 1.25rem; /* 20px */
+    block-size: 1.25rem;
+    background: var(--type-icon) center / contain no-repeat;
+    transform: translateY(-50%);
+  }
+}
+
+[data-theme='sword'] .type-badge--md {
+  block-size: 2rem; /* 32px */
+  padding-inline-start: 2.75rem;
+
+  &::before {
+    inset-inline-start: 2rem;
+    clip-path: polygon(0.625rem 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  &::after {
+    inline-size: 1.75rem; /* 28px */
+    block-size: 1.75rem;
+  }
 }
 </style>
