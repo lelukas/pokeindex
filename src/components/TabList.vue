@@ -94,4 +94,39 @@ function onKeydown(event: KeyboardEvent) {
   color: var(--color-on-surface);
   box-shadow: var(--shadow-card);
 }
+
+[data-theme='sword'] .tab-list {
+  gap: var(--spacing-2);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-theme='sword'] .tab {
+  block-size: 2.5rem; /* 40px */
+  padding-block: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+
+  /* The slant cuts an outline, so focus is an inset ring. */
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 var(--border-width-2) var(--color-primary);
+  }
+}
+
+[data-theme='sword'] .tab--active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 var(--border-width-2) var(--color-surface);
+  }
+}
 </style>
