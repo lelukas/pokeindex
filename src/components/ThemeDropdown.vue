@@ -1,0 +1,190 @@
+<script setup lang="ts">
+import { Brush, Check, ChevronDown } from '@lucide/vue'
+import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+
+export interface ThemeOption {
+  id: string
+  label: string
+}
+
+const { options } = defineProps<{ options: ThemeOption[] }>()
+const selected = defineModel<string>({ required: true })
+
+const menuId = useId()
+const root = ref<HTMLElement>()
+const trigger = ref<HTMLButtonElement>()
+const menu = ref<HTMLElement>()
+const open = ref(false)
+
+const current = computed(() => options.find((option) => option.id === selected.value))
+
+function items() {
+  return Array.from(menu.value?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])
+}
+
+async function show() {
+  open.value = true
+  await nextTick()
+  const index = options.findIndex((option) => option.id === selected.value)
+  items()[Math.max(index, 0)]?.focus()
+}
+
+function close(returnFocus = true) {
+  open.value = false
+  if (returnFocus) trigger.value?.focus()
+}
+
+function pick(id: string) {
+  selected.value = id
+  close()
+}
+
+function onMenuKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    close()
+    return
+  }
+  if (event.key === 'Tab') {
+    close(false)
+    return
+  }
+
+  const list = items()
+  const index = list.indexOf(document.activeElement as HTMLElement)
+  const target = {
+    ArrowDown: (index + 1) % list.length,
+    ArrowUp: (index - 1 + list.length) % list.length,
+    Home: 0,
+    End: list.length - 1,
+  }[event.key]
+  if (target === undefined) return
+
+  event.preventDefault()
+  list[target].focus()
+}
+
+function onPointerDown(event: PointerEvent) {
+  if (!root.value?.contains(event.target as Node)) close(false)
+}
+
+watch(open, (isOpen) => {
+  if (isOpen) document.addEventListener('pointerdown', onPointerDown)
+  else document.removeEventListener('pointerdown', onPointerDown)
+})
+
+onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
+</script>
+
+<template>
+  <div ref="root" class="dropdown">
+    <button
+      ref="trigger"
+      class="trigger"
+      type="button"
+      aria-haspopup="menu"
+      :aria-expanded="open"
+      :aria-controls="open ? menuId : undefined"
+      @click="open ? close(false) : show()"
+      @keydown.down.prevent="show"
+    >
+      <Brush class="trigger-icon" :size="16" />
+      <span>{{ current?.label }}</span>
+      <ChevronDown class="trigger-icon" :size="16" />
+    </button>
+
+    <div v-if="open" :id="menuId" ref="menu" class="menu" role="menu" aria-label="Theme" @keydown="onMenuKeydown">
+      <button
+        v-for="option in options"
+        :key="option.id"
+        class="item"
+        type="button"
+        role="menuitemradio"
+        :aria-checked="option.id === selected"
+        @click="pick(option.id)"
+      >
+        <span>{{ option.label }}</span>
+        <Check v-if="option.id === selected" :size="16" />
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.dropdown {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  block-size: 2.25rem; /* 36px */
+  padding-inline: var(--spacing-3);
+  border: var(--border-width-1) solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-sm);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.trigger-icon {
+  color: var(--color-primary);
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--spacing-1));
+  inset-inline-end: 0;
+  z-index: 10;
+  min-inline-size: 14rem; /* 224px */
+  padding: var(--spacing-1);
+  border: var(--border-width-1) solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  inline-size: 100%;
+  padding: var(--spacing-1-5) var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-surface-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+</style>

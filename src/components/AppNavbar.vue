@@ -2,6 +2,8 @@
 import { Sun } from '@lucide/vue'
 import AppButton from '@/components/AppButton.vue'
 import IconButton from '@/components/IconButton.vue'
+import ThemeDropdown from '@/components/ThemeDropdown.vue'
+import { useTheme } from '@/composables/useTheme'
 
 defineProps<{
   /** Whether the favorites list is on screen. Swaps the label of the view button. */
@@ -12,6 +14,8 @@ const emit = defineEmits<{
   /** The favorites button was clicked. */
   toggleFavorites: []
 }>()
+
+const { theme, themes } = useTheme()
 </script>
 
 <template>
@@ -21,6 +25,7 @@ const emit = defineEmits<{
       <AppButton variant="secondary" @click="emit('toggleFavorites')">
         {{ showingFavorites ? 'See All Pokémons' : 'Show my favorites' }}
       </AppButton>
+      <ThemeDropdown v-model="theme" :options="themes" />
       <IconButton label="Toggle mode" :icon="Sun" />
     </div>
   </header>
