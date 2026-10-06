@@ -25,8 +25,9 @@ scripts/           Build scripts (token generation)
 src/
   api/             PokéAPI calls
   components/
-    pokemon-modal/ Pokémon details modal and its tabs
-  composables/
+    modals/        Pokémon details dialogs, one folder per theme (default/, sword/),
+                   with the tab list and the composables only the dialogs use
+  composables/     Composables shared by the app
   styles/
     tokens.ts      Single source of truth for design tokens
     global.css     Reset and base styles
