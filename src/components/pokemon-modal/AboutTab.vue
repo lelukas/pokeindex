@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { BookOpen, Dumbbell, GitBranch, Ruler, Sparkles } from '@lucide/vue'
+import { BookOpen, Dumbbell, GitBranch, Ruler, Sparkles, Tag } from '@lucide/vue'
 import { computed } from 'vue'
 import { pokemonService } from '@/api/pokemonService'
 import AboutSection from '@/components/pokemon-modal/AboutSection.vue'
 import EvolutionChain from '@/components/pokemon-modal/EvolutionChain.vue'
+import TypeBadge from '@/components/TypeBadge.vue'
+import { useTheme } from '@/composables/useTheme'
 import type { EvolutionNode } from '@/composables/usePokemonExtras'
 import type { Pokemon, PokemonSpecies } from '@/types/pokeapi'
 
@@ -14,6 +16,8 @@ const { pokemon, species, evolutions, loading, error } = defineProps<{
   loading: boolean
   error: Error | null
 }>()
+
+const { theme } = useTheme()
 
 // The API gives height in decimetres and weight in hectograms.
 const height = computed(() => `${pokemon.height / 10} m`)
@@ -42,6 +46,13 @@ const physical = computed(() => [
     <template v-else>
       <AboutSection v-if="description" title="Pokédex Entry" :icon="BookOpen" tight>
         <p class="description">{{ description }}</p>
+      </AboutSection>
+
+      <!-- The default modal already shows the types in its header. -->
+      <AboutSection v-if="theme === 'sword'" title="Type" :icon="Tag" tight>
+        <div class="types">
+          <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" size="md" />
+        </div>
       </AboutSection>
 
       <AboutSection title="Training" :icon="Dumbbell">
@@ -90,6 +101,13 @@ const physical = computed(() => [
   line-height: 1.625; /* 22.75px */
 }
 
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
 .tiles {
   display: grid;
   align-self: stretch;
@@ -124,5 +142,55 @@ const physical = computed(() => [
   font-size: var(--font-size-sm);
   line-height: var(--line-height-sm);
   font-weight: var(--font-weight-medium);
+}
+
+/* Sword: the values are tables like the stats, with the labels on the page's gray and the values on white. */
+[data-theme='sword'] .about {
+  gap: var(--spacing-2);
+}
+
+[data-theme='sword'] .tiles {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+[data-theme='sword'] .tile {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  padding: 0;
+  border-radius: 0;
+
+  dt,
+  dd {
+    padding: var(--spacing-3) var(--spacing-4);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+  }
+
+  dt {
+    border-block-end: var(--border-width-2) solid var(--color-line-muted);
+    color: var(--color-on-surface);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  dd {
+    background: var(--color-surface);
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+}
+
+[data-theme='sword'] .description {
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-surface);
+}
+
+[data-theme='sword'] .classification {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--color-on-surface);
 }
 </style>

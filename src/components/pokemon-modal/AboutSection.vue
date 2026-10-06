@@ -58,4 +58,24 @@ defineProps<{
   line-height: var(--line-height-md);
   font-weight: var(--font-weight-medium);
 }
+
+[data-theme='sword'] .section {
+  background: var(--color-surface-muted);
+}
+
+[data-theme='sword'] .icon {
+  display: none;
+}
+
+[data-theme='sword'] .content {
+  align-items: stretch;
+  gap: 0;
+}
+
+[data-theme='sword'] .title {
+  padding: var(--spacing-3) var(--spacing-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
 </style>
