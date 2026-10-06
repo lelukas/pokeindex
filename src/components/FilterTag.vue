@@ -42,4 +42,48 @@ defineProps<{
   background: var(--tag-color);
   color: var(--color-on-type);
 }
+
+[data-theme='sword'] .filter-tag {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  block-size: 2rem; /* 32px */
+  padding-block: 0;
+  padding-inline: var(--spacing-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--tag-color);
+  clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+
+  /* The tag color shows as a 2px frame around this fill, since a border would be cut by the slant. */
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: var(--border-width-2);
+    background: var(--color-surface);
+    clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+  }
+
+  /* An outline would be cut too, so focus thickens the frame. */
+  &:focus-visible {
+    outline: none;
+
+    &::before {
+      inset: var(--spacing-1);
+    }
+  }
+}
+
+[data-theme='sword'] .filter-tag--selected {
+  &::before {
+    display: none;
+  }
+
+  &:focus-visible::before {
+    display: block;
+    background: var(--color-type-shade);
+  }
+}
 </style>

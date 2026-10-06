@@ -51,4 +51,8 @@ function toggle(type: string) {
   flex-wrap: wrap;
   gap: var(--spacing-2);
 }
+
+[data-theme='sword'] .tags {
+  gap: var(--spacing-1);
+}
 </style>
