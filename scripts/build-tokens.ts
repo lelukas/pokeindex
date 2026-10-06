@@ -1,6 +1,7 @@
+import { writeFile } from 'node:fs/promises'
 import StyleDictionary from 'style-dictionary'
 import type { TransformedToken } from 'style-dictionary/types'
-import { tokens } from '../src/styles/tokens.ts'
+import { themes, tokens } from '../src/styles/tokens.ts'
 
 const OUT_DIR = 'src/styles/generated/'
 const HEADER = 'Do not edit directly. Generated from src/styles/tokens.ts by scripts/build-tokens.ts'
@@ -84,4 +85,14 @@ const sd = new StyleDictionary({
 })
 
 await sd.buildAllPlatforms()
-console.log(`tokens: generated tokens.css, index.ts, breakpoints.pcss in ${OUT_DIR}`)
+
+// Theme overrides: one `[data-theme]` block each. Same variable names as `:root`, so the cascade swaps them.
+const themeBlocks = Object.entries(themes).map(([theme, groups]) => {
+  const vars = Object.entries(groups).flatMap(([group, entries]) =>
+    Object.entries(entries).map(([name, value]) => `  --${group}-${name.replace(/\./g, '-')}: ${value};`),
+  )
+  return `[data-theme='${theme}'] {\n${vars.join('\n')}\n}\n`
+})
+await writeFile(`${OUT_DIR}themes.css`, `/* ${HEADER} */\n${themeBlocks.join('\n')}`)
+
+console.log(`tokens: generated tokens.css, themes.css, index.ts, breakpoints.pcss in ${OUT_DIR}`)

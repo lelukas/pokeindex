@@ -69,11 +69,13 @@ export const tokens = {
 
   'border-width': {
     1: '1px',
+    2: '2px',
   },
 
   shadow: {
     card: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
     'card-hover': '0 2px 4px -2px rgb(0 0 0 / 0.1), 0 4px 6px -1px rgb(0 0 0 / 0.1)',
+    menu: '0 2px 4px -2px rgb(0 0 0 / 0.1), 0 4px 6px -1px rgb(0 0 0 / 0.1)',
     modal: '0 4px 6px -4px rgb(0 0 0 / 0.1), 0 10px 15px -3px rgb(0 0 0 / 0.1)',
   },
 
@@ -114,5 +116,43 @@ export const tokens = {
     lg: '(width >= 992px)',
     xl: '(width >= 1200px)',
     xxl: '(width >= 1400px)',
+  },
+} as const
+
+/**
+ * Per-theme overrides, emitted under `[data-theme='<name>']`. Same groups and keys as
+ * `tokens`, but only the values that differ: the rest are inherited from `:root`.
+ * A key that is not in `tokens` (like `type-shade`) is only for that theme's own rules.
+ */
+export const themes = {
+  sword: {
+    color: {
+      primary: '#000000',                 // Card hover border, buttons, focus
+      'surface-muted': '#ebece9',         // Card header and footer, tablist, bar track
+      'primary-hover': '#404040',
+      'type-shade': 'rgb(0 0 0 / 0.45)',  // Darker half of a type badge
+    },
+
+    // Background color of each Sword / Shield type icon (PokéAPI sprites), so a badge blends with its icon.
+    type: {
+      normal: '#9099a1',
+      fire: '#ff9c54',
+      water: '#4d90d5',
+      electric: '#f3d23b',
+      grass: '#63bb5b',
+      ice: '#74cec0',
+      fighting: '#ce4069',
+      poison: '#ab6ac8',
+      ground: '#d97746',
+      flying: '#8fa8dd',
+      psychic: '#f97176',
+      bug: '#90c12c',
+      rock: '#c7b78b',
+      ghost: '#5269ac',
+      dragon: '#0a6dc4',
+      dark: '#5a5366',
+      steel: '#5a8ea1',
+      fairy: '#ec8fe6',
+    },
   },
 } as const
