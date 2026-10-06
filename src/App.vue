@@ -6,13 +6,18 @@ import AppNavbar from '@/components/AppNavbar.vue'
 import FavoriteRow from '@/components/FavoriteRow.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import PokemonModal from '@/components/pokemon-modal/PokemonModal.vue'
+import PokemonModalSword from '@/components/pokemon-modal-sword/PokemonModalSword.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
 import { useFavoritePokemon } from '@/composables/useFavoritePokemon'
 import { useFavorites } from '@/composables/useFavorites'
 import { usePokemonList } from '@/composables/usePokemonList'
+import { useTheme } from '@/composables/useTheme'
 import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
+const { theme } = useTheme()
+/** The default modal flips out of the card, so the card hides. The Sword one fades in over the page. */
+const flips = computed(() => theme.value !== 'sword')
 
 const { ids: favoriteIds, isFavorite, toggle, remove } = useFavorites()
 const showingFavorites = ref(false)
@@ -71,7 +76,7 @@ onUnmounted(() => controller.abort())
           :key="p.id"
           :pokemon="p"
           :favorite="isFavorite(p.id)"
-          :hidden="selected?.id === p.id"
+          :hidden="flips && selected?.id === p.id"
           @select="select(p, $event)"
           @toggle-favorite="toggle(p.id)"
         />
@@ -98,7 +103,7 @@ onUnmounted(() => controller.abort())
           v-for="p in visibleFavorites"
           :key="p.id"
           :pokemon="p"
-          :hidden="selected?.id === p.id"
+          :hidden="flips && selected?.id === p.id"
           @select="select(p, $event)"
           @remove="remove(p.id)"
         />
@@ -122,8 +127,9 @@ onUnmounted(() => controller.abort())
     </template>
   </main>
 
+  <PokemonModalSword v-if="selected && !flips" :pokemon="selected" @close="selected = null" />
   <PokemonModal
-    v-if="selected && origin"
+    v-else-if="selected && origin"
     :pokemon="selected"
     :origin="origin"
     :variant="showingFavorites ? 'row' : 'card'"
