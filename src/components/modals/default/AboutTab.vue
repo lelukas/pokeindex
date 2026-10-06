@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { BookOpen, Dumbbell, GitBranch, Ruler, Sparkles, Tag } from '@lucide/vue'
-import { computed } from 'vue'
-import { pokemonService } from '@/api/pokemonService'
+import { usePokemonAbout } from '@/components/modals/composables/usePokemonAbout'
 import type { EvolutionNode } from '@/components/modals/composables/usePokemonExtras'
 import AboutSection from '@/components/modals/default/AboutSection.vue'
 import EvolutionChain from '@/components/modals/default/EvolutionChain.vue'
@@ -19,23 +18,10 @@ const { pokemon, species, evolutions, loading, error } = defineProps<{
 
 const { theme } = useTheme()
 
-// The API gives height in decimetres and weight in hectograms.
-const height = computed(() => `${pokemon.height / 10} m`)
-const weight = computed(() => `${pokemon.weight / 10} kg`)
-
-const description = computed(() => species && pokemonService.getFlavorText(species))
-const classification = computed(
-  () => species?.genera.find((g) => g.language.name === 'en')?.genus ?? null,
+const { description, classification, training, physical } = usePokemonAbout(
+  () => pokemon,
+  () => species,
 )
-const training = computed(() => [
-  { label: 'Base EXP', value: pokemon.base_experience ?? '—' },
-  { label: 'Catch Rate', value: species?.capture_rate ?? '—' },
-  { label: 'Growth Rate', value: species?.growth_rate.name.replaceAll('-', ' ') ?? '—' },
-])
-const physical = computed(() => [
-  { label: 'Height', value: height.value },
-  { label: 'Weight', value: weight.value },
-])
 </script>
 
 <template>
