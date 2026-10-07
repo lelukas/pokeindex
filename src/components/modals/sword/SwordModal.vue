@@ -39,8 +39,17 @@ const TABS = [
   { id: 'about', label: 'About' },
 ]
 
-/** The panel with the data appears once the last tab has. The stats fill as it does. */
-const PANEL_START = COVER_DURATION + (TABS.length - 1) * TAB_STAGGER + TAB_DURATION
+/**
+ * Moves the panel's start against the moment the last tab has finished appearing: negative
+ * starts it earlier, while the tabs are still dropping in, positive later.
+ */
+const PANEL_OFFSET = -300
+
+/** When the panel with the data appears. The stats fill as it does. */
+const PANEL_START = Math.max(
+  COVER_DURATION,
+  COVER_DURATION + (TABS.length - 1) * TAB_STAGGER + TAB_DURATION + PANEL_OFFSET,
+)
 
 /** Closing: how long the interface takes to leave (fade, rise, and the Pokéball turning back). */
 const EXIT_UI_DURATION = 200
