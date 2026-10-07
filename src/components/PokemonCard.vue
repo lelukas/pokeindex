@@ -87,10 +87,11 @@ const image = pokemon.sprites.other['official-artwork'].front_default
   gap: 0;
   padding: 0;
   border-radius: 0;
+  background: var(--color-surface-muted);
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: 0 0 0 var(--border-width-2) var(--color-primary);
+      box-shadow: 0 0 0 var(--border-width-3) var(--color-primary);
 
       &::before {
         content: '';
@@ -116,8 +117,12 @@ const image = pokemon.sprites.other['official-artwork'].front_default
   padding: var(--spacing-3);
 }
 
+[data-theme='sword'] .header {
+  border-block-end: var(--border-width-2) solid var(--color-line-muted);
+}
+
 [data-theme='sword'] .footer {
-  background: var(--color-surface-muted);
+  border-block-start: var(--border-width-2) solid var(--color-line-muted);
 }
 
 [data-theme='sword'] .image {
