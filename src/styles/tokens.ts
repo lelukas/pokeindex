@@ -134,7 +134,8 @@ export const themes = {
       accent: '#e63948',                  // Dialog front stripe
       'accent-dark': '#ca2d39',           // Dialog back stripe
       'primary-hover': '#404040',
-      'type-shade': 'rgb(0 0 0 / 0.45)',  // Darker half of a type badge
+      'shade-alpha': '0.45',              // How much black darkens a type color
+      'type-shade': 'rgb(0 0 0 / var(--color-shade-alpha))',  // Darker half of a type badge
     },
 
     // Background color of each Sword / Shield type icon (PokéAPI sprites), so a badge blends with its icon.

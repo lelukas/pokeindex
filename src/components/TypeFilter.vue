@@ -53,6 +53,7 @@ function toggle(type: string) {
 }
 
 [data-theme='sword'] .tags {
-  gap: var(--spacing-1);
+  justify-content: center;
+  gap: var(--spacing-2);
 }
 </style>

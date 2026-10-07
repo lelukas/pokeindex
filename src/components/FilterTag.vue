@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { typeIconUrl } from '@/utils/typeIcon'
+
 defineProps<{
   /** PokéAPI type name. Sets the label and the color (`--type-<name>`). */
   type: string
@@ -10,7 +12,10 @@ defineProps<{
   <button
     class="filter-tag"
     :class="{ 'filter-tag--selected': selected }"
-    :style="{ '--tag-color': `var(--type-${type}, var(--color-on-surface-muted))` }"
+    :style="{
+      '--tag-color': `var(--type-${type}, var(--color-on-surface-muted))`,
+      '--type-icon': typeIconUrl(type),
+    }"
     type="button"
     :aria-pressed="selected ?? false"
   >
@@ -44,46 +49,61 @@ defineProps<{
 }
 
 [data-theme='sword'] .filter-tag {
+  --cut: 0.625rem;
+  --piece: 2rem;
+  --tone: color-mix(in srgb, var(--tag-color), black calc(var(--color-shade-alpha) * 100%));
+
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   block-size: 2rem; /* 32px */
   padding-block: 0;
-  padding-inline: var(--spacing-4);
-  border: 0;
+  padding-inline: 2.75rem 0.625rem;
+  border: var(--border-width-2) solid var(--tone);
   border-radius: 0;
-  background: var(--tag-color);
-  clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+  color: var(--color-on-canvas);
+  text-transform: uppercase;
 
-  /* The tag color shows as a 2px frame around this fill, since a border would be cut by the slant. */
-  &::before {
+  &::before,
+  &::after {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: var(--border-width-2);
-    background: var(--color-surface);
-    clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+    inset: calc(-1 * var(--border-width-2));
   }
 
-  /* An outline would be cut too, so focus thickens the frame. */
-  &:focus-visible {
-    outline: none;
+  &::before {
+    background:
+      var(--type-icon, none) 0.25rem center / 1.5rem no-repeat,
+      var(--tag-color);
+    clip-path: polygon(0 0, calc(var(--piece) + var(--cut)) 0, var(--piece) 100%, 0 100%);
+  }
 
-    &::before {
-      inset: var(--spacing-1);
-    }
+  &::after {
+    background: var(--tone);
+    clip-path: polygon(
+      calc(var(--piece) + var(--cut)) 0,
+      calc(var(--piece) + var(--cut) + var(--border-width-2)) 0,
+      calc(var(--piece) + var(--border-width-2)) 100%,
+      var(--piece) 100%
+    );
   }
 }
 
 [data-theme='sword'] .filter-tag--selected {
+  border-color: var(--tag-color);
+  background: var(--tag-color);
+  color: var(--color-on-type);
+
   &::before {
-    display: none;
+    background: var(--color-type-shade);
+    clip-path: polygon(calc(var(--piece) + var(--cut)) 0, 100% 0, 100% 100%, var(--piece) 100%);
   }
 
-  &:focus-visible::before {
-    display: block;
-    background: var(--color-type-shade);
+  &::after {
+    background: var(--type-icon, none) 0.25rem center / 1.5rem no-repeat;
+    clip-path: none;
   }
 }
 </style>
