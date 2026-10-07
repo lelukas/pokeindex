@@ -42,7 +42,7 @@ const image = pokemon.sprites.other['official-artwork'].front_default
       </div>
 
       <div class="types">
-        <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" size="md" />
+        <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" />
       </div>
     </div>
 
