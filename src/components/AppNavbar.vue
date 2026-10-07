@@ -52,4 +52,34 @@ const { theme, themes } = useTheme()
   align-items: center;
   gap: var(--spacing-3);
 }
+
+[data-theme='sword'] .navbar {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-4));
+    inset-inline: 0;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 100vmax var(--color-accent);
+    clip-path: inset(0 -100vmax);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-4));
+    inset-inline: calc((100% - 100vw) / 2) calc(100% - 20rem);
+    background: var(--color-accent-dark);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 2.4rem) 100%, 0 100%);
+  }
+}
+
+[data-theme='sword'] .title {
+  color: var(--color-on-accent);
+}
 </style>

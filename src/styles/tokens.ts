@@ -131,7 +131,8 @@ export const themes = {
       primary: '#000000',                 // Card hover border, buttons, focus
       'surface-muted': '#ebece9',         // Card header and footer, tablist, bar track
       'line-muted': '#e2e2e2',            // Divider between the labels of a table
-      accent: '#e63948',                  // Dialog front stripe
+      accent: '#e63948',                  // Dialog front stripe, app bar
+      'on-accent': '#ffffff',             // Text on the app bar
       'accent-dark': '#ca2d39',           // Dialog back stripe
       'primary-hover': '#404040',
       'shade-alpha': '0.45',              // How much black darkens a type color
