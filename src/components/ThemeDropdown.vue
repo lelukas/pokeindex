@@ -220,9 +220,17 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
 }
 
 [data-theme='gold'] .trigger {
+  justify-content: center;
+  inline-size: 2.5rem; /* 40px, the same as the other navbar buttons */
+  padding-inline: 0;
   border-color: var(--color-on-accent);
   background: var(--color-accent);
   color: var(--color-on-accent);
+
+  @media (--md) {
+    inline-size: auto;
+    padding-inline: var(--spacing-3);
+  }
 
   &:hover {
     background: var(--color-on-accent);
