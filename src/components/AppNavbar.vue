@@ -66,7 +66,7 @@ const { theme, themes } = useTheme()
   align-items: center;
   justify-content: center;
   gap: var(--spacing-2);
-  inline-size: var(--block-size-lg); /* Same as the mode toggle */
+  inline-size: var(--block-size-lg);
   padding-inline: 0;
 
   @media (--md) {
