@@ -214,4 +214,22 @@ const image = computed(() => imageOf(pokemon))
 .favorite {
   position: relative;
 }
+
+[data-theme='gold'] .card {
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  border: var(--border-width-2) solid var(--color-line);
+}
+
+[data-theme='gold'] .header {
+  flex-wrap: wrap;
+}
+
+[data-theme='gold'] .image {
+  border: var(--border-width-1) solid var(--color-line);
+}
+
+[data-theme='gold'] .types {
+  flex-wrap: wrap;
+}
 </style>

@@ -87,4 +87,9 @@ const { type, size = 'sm' } = defineProps<{
     block-size: 1.75rem;
   }
 }
+
+[data-theme='gold'] .type-badge {
+  padding-inline: var(--spacing-1-5);
+  text-transform: uppercase;
+}
 </style>

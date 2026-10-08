@@ -106,4 +106,21 @@ defineProps<{
     clip-path: none;
   }
 }
+
+[data-theme='gold'] .filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  text-transform: uppercase;
+
+  &:hover:not(.filter-tag--selected) {
+    background: var(--color-surface-muted);
+  }
+}
+
+[data-theme='gold'] .filter-tag--selected::before {
+  content: '';
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+}
 </style>
