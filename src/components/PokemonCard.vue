@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Minus, Plus } from '@lucide/vue'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
+import { usePokemonImage } from '@/composables/usePokemonImage'
 import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, hidden = false, favorite = false } = defineProps<{
@@ -21,7 +22,8 @@ const emit = defineEmits<{
 
 const card = ref<HTMLElement>()
 const number = `#${String(pokemon.id).padStart(3, '0')}`
-const image = pokemon.sprites.other['official-artwork'].front_default
+const { imageOf } = usePokemonImage()
+const image = computed(() => imageOf(pokemon))
 </script>
 
 <template>

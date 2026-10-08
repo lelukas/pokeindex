@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ArrowRight } from '@lucide/vue'
-import { pokemonService } from '@/api/pokemonService'
 import type { EvolutionNode } from '@/components/modals/composables/usePokemonExtras'
+import { usePokemonImage } from '@/composables/usePokemonImage'
 
 defineProps<{ evolutions: EvolutionNode[] }>()
+
+const { imageById } = usePokemonImage()
 </script>
 
 <template>
@@ -24,7 +26,7 @@ defineProps<{ evolutions: EvolutionNode[] }>()
           />
         </span>
         <img
-          :src="pokemonService.getArtworkUrl(step.id)"
+          :src="imageById(step.id)"
           :alt="step.name"
           width="64"
           height="64"
