@@ -200,4 +200,60 @@ const image = computed(() => imageOf(pokemon))
 }
 
 /* A flat list: the rows are divided by a line, and invert when pointed at or pressed. */
+[data-theme='gold'] .row {
+  padding: var(--spacing-2);
+  border: 0;
+  border-block-end: var(--border-width-1) solid var(--color-line-muted);
+  background: var(--row-bg, transparent);
+  box-shadow: none;
+  color: var(--row-fg, inherit);
+
+  @media (hover: hover) {
+    &:hover {
+      --row-bg: var(--color-primary);
+      --row-fg: var(--color-on-primary);
+      --row-muted: var(--color-line-muted);
+
+      box-shadow: none;
+    }
+  }
+
+  &:active {
+    --row-bg: var(--color-primary);
+    --row-fg: var(--color-on-primary);
+    --row-muted: var(--color-line-muted);
+  }
+}
+
+[data-theme='gold'] .heading {
+  flex-wrap: wrap;
+  column-gap: var(--spacing-2);
+  row-gap: 0;
+}
+
+[data-theme='gold'] .name {
+  color: var(--row-fg, var(--color-on-canvas));
+}
+
+[data-theme='gold'] .number {
+  color: var(--row-muted, var(--color-on-surface-muted));
+}
+
+[data-theme='gold'] .remove {
+  border-color: var(--row-fg, var(--color-line));
+  background: var(--row-bg, var(--color-surface));
+  color: var(--row-fg, var(--color-primary));
+}
+
+[data-theme='gold'] .image {
+  inline-size: 3.5rem; /* 56px */
+  block-size: 3.5rem;
+  border: var(--border-width-1) solid currentColor;
+  background: var(--color-surface);
+
+  img {
+    inline-size: 2.5rem; /* 40px, the size of a Gen II sprite */
+    block-size: 2.5rem;
+  }
+}
 </style>
