@@ -120,7 +120,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  block-size: 2.5rem; /* 40px, same as the other navbar buttons */
+  block-size: var(--block-size-lg); /* Same as the other navbar buttons */
   padding-inline: var(--spacing-3);
   border: var(--border-width-1) solid var(--color-line);
   border-radius: var(--radius-md);
@@ -221,7 +221,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
 
 [data-theme='gold'] .trigger {
   justify-content: center;
-  inline-size: 2.5rem; /* 40px, the same as the other navbar buttons */
+  inline-size: var(--block-size-lg); /* The same as the other navbar buttons */
   padding-inline: 0;
   border-color: var(--color-on-accent);
   background: var(--color-accent);

@@ -102,7 +102,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 [data-theme='sword'] .tab {
-  block-size: 2.5rem; /* 40px */
+  block-size: var(--block-size-lg);
   padding-block: 0;
   background: var(--color-surface);
   color: var(--color-on-surface);
@@ -160,7 +160,7 @@ function onKeydown(event: KeyboardEvent) {
   flex: none;
   align-items: center;
   gap: var(--spacing-2);
-  block-size: 2.5rem; /* 40px */
+  block-size: var(--block-size-lg);
   padding: var(--notch) var(--spacing-3) 0;
   background: var(--color-primary);
   color: var(--color-on-primary);

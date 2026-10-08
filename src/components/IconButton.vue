@@ -46,8 +46,8 @@ withDefaults(
 }
 
 .icon-button--square {
-  inline-size: 2.5rem; /* 40px */
-  block-size: 2.5rem;
+  inline-size: var(--block-size-lg);
+  block-size: var(--block-size-lg);
   border-radius: var(--radius-md);
 }
 

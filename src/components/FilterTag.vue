@@ -57,7 +57,7 @@ defineProps<{
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  block-size: 2rem; /* 32px */
+  block-size: var(--block-size-md);
   padding-block: 0;
   padding-inline: 2.75rem 0.625rem;
   border: var(--border-width-2) solid var(--tone);

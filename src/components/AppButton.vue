@@ -48,7 +48,7 @@ withDefaults(
 }
 
 .button--secondary {
-  block-size: 2.5rem; /* 40px, same as the mode toggle */
+  block-size: var(--block-size-lg); /* Same as the mode toggle */
   padding-inline: var(--spacing-4);
   border: var(--border-width-1) solid var(--color-line);
   border-radius: var(--radius-md);

@@ -68,6 +68,13 @@ export const tokens = {
     container: '87.5rem',  // 1400px · page container max width
   },
 
+  // Height of the controls. The square ones (icon buttons) use it for the width too.
+  'block-size': {
+    sm: '1.5rem',  // 24px · Sword type badge
+    md: '2rem',    // 32px · filter tag, Sword type badge
+    lg: '2.5rem',  // 40px · button, tab and the navbar controls
+  },
+
   'border-width': {
     1: '1px',
     2: '2px',

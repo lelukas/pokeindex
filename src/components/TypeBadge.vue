@@ -44,7 +44,7 @@ const { type, size = 'sm' } = defineProps<{
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  block-size: 1.5rem; /* 24px */
+  block-size: var(--block-size-sm);
   padding-inline: 2.25rem 0.625rem;
   border: 0;
   text-transform: uppercase;
@@ -73,7 +73,7 @@ const { type, size = 'sm' } = defineProps<{
 }
 
 [data-theme='sword'] .type-badge--md {
-  block-size: 2rem; /* 32px */
+  block-size: var(--block-size-md);
   padding-inline-start: 2.75rem;
 
   &::before {
