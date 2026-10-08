@@ -87,4 +87,9 @@ withDefaults(
     background: var(--color-primary-hover);
   }
 }
+
+[data-theme='gold'] .icon-button--secondary:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
 </style>

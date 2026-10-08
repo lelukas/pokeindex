@@ -29,7 +29,7 @@ const { theme, themes } = useTheme()
         </span>
       </AppButton>
       <ThemeDropdown v-model="theme" :options="themes" />
-      <IconButton label="Toggle mode" :icon="'sun'" />
+      <IconButton class="mode" label="Toggle mode" :icon="'sun'" />
     </div>
   </header>
 </template>
@@ -93,7 +93,8 @@ const { theme, themes } = useTheme()
   }
 }
 
-[data-theme='sword'] .navbar {
+[data-theme='sword'] .navbar,
+[data-theme='gold'] .navbar {
   position: relative;
   isolation: isolate;
 
@@ -119,7 +120,32 @@ const { theme, themes } = useTheme()
   }
 }
 
-[data-theme='sword'] .title {
+[data-theme='gold'] .navbar::after {
+  content: none;
+}
+
+[data-theme='sword'] .title,
+[data-theme='gold'] .title {
   color: var(--color-on-accent);
+}
+
+/* The app bar is black, so its buttons are white on black and invert on hover or when selected. */
+[data-theme='gold'] .actions {
+  .favorites,
+  .mode {
+    border-color: var(--color-on-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+
+    &:hover:not(:disabled),
+    &.button--selected {
+      background: var(--color-on-accent);
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-on-accent);
+    }
+  }
 }
 </style>

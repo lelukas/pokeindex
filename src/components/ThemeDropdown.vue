@@ -218,4 +218,23 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
     outline-offset: -2px;
   }
 }
+
+[data-theme='gold'] .trigger {
+  border-color: var(--color-on-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover {
+    background: var(--color-on-accent);
+    color: var(--color-accent);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-on-accent);
+  }
+}
+
+[data-theme='gold'] .trigger-icon {
+  color: inherit;
+}
 </style>

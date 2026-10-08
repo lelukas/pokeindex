@@ -35,3 +35,12 @@ body:has(dialog[open]:not([data-scroll-released])) {
   inline-size: 1em;
   block-size: 1em;
 }
+
+[data-theme='gold'] {
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+}
+
+[data-theme='gold'] img {
+  image-rendering: pixelated;
+}

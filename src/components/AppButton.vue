@@ -68,4 +68,15 @@ withDefaults(
 [data-theme='sword'] .button--secondary.button--selected :slotted(svg) {
   color: var(--color-accent);
 }
+
+[data-theme='gold'] .button--primary {
+  border: var(--border-width-2) solid var(--color-primary);
+  box-shadow: inset 0 0 0 var(--border-width-1) var(--color-on-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary);
+  }
+}
 </style>
