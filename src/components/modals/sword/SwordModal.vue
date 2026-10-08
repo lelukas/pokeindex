@@ -161,41 +161,60 @@ function requestClose() {
   flex-direction: column;
   gap: var(--spacing-4);
   --artwork-size: 22dvh;
-  --slant: calc(100dvh * 0.43);
+  --slant: 40dvw;
   --shift: 7rem;
-  --stripe-front: 0.54;
-  --stripe-back: 0.69;
+  --stripe-offset: translateY(var(--shift));
+  --stripe-front: 0.39;
+  --stripe-back: 0.51;
   --front-edge: calc(100% * var(--stripe-front) + var(--shift) * (1 - var(--stripe-front)));
   --back-edge: calc(100% * var(--stripe-back) + var(--shift) * (1 - var(--stripe-back)));
-  /* The gradient spans from the lowest point of the back stripe's edge to the right side. */
-  --backdrop-width: min(100%, calc(100% * (1 - var(--stripe-back)) + var(--slant)));
+  /* The gradient spans from the lowest point of the back stripe's edge to the far side. */
+  --backdrop-size: min(100%, calc(100% * (1 - var(--stripe-back)) + var(--slant)));
 
   @media (--lg) {
     display: block;
     padding: var(--spacing-6);
+    --slant: calc(100dvh * 0.43);
+    --stripe-offset: translateX(var(--shift));
+    --stripe-front: 0.54;
+    --stripe-back: 0.69;
   }
 
-  /* Two stripes aligned to the left, cut at the same slant: the darker one sits behind the lighter one.
-     `--stripe-*` is how far across the dialog each one reaches. They also run `--shift` past the left
-     edge, so sliding in never uncovers it, and the edges add the share of `--shift` that leaves. */
+  /* Two stripes aligned to the top (to the left from `--lg`), cut at the same slant: the darker one sits
+     behind the lighter one. `--stripe-*` is how far across the dialog each one reaches. They also run
+     `--shift` past the start edge, so sliding in never uncovers it, and the edges add the share of
+     `--shift` that leaves. */
   &::before,
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    inset-inline-start: calc(-1 * var(--shift));
+    inset-block-start: calc(-1 * var(--shift));
+
+    @media (--lg) {
+      inset-block-start: 0;
+      inset-inline-start: calc(-1 * var(--shift));
+    }
   }
 
   &::before {
     z-index: -2;
     background: var(--color-accent-dark);
-    clip-path: polygon(0 0, var(--back-edge) 0, calc(var(--back-edge) - var(--slant)) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(var(--back-edge) - var(--slant)), 0 var(--back-edge));
+
+    @media (--lg) {
+      clip-path: polygon(0 0, var(--back-edge) 0, calc(var(--back-edge) - var(--slant)) 100%, 0 100%);
+    }
   }
 
   &::after {
     z-index: -1;
     background: var(--color-accent);
-    clip-path: polygon(0 0, var(--front-edge) 0, calc(var(--front-edge) - var(--slant)) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(var(--front-edge) - var(--slant)), 0 var(--front-edge));
+
+    @media (--lg) {
+      clip-path: polygon(0 0, var(--front-edge) 0, calc(var(--front-edge) - var(--slant)) 100%, 0 100%);
+    }
   }
 
   /* Entrance: a white cover fades in over the page first, then the interface appears over it. */
@@ -251,8 +270,13 @@ function requestClose() {
     rgb(233 233 233) 96.85%
   );
   background-repeat: no-repeat;
-  background-position: right;
-  background-size: var(--backdrop-width) 100%;
+  background-position: bottom;
+  background-size: 100% var(--backdrop-size);
+
+  @media (--lg) {
+    background-position: right;
+    background-size: var(--backdrop-size) 100%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -395,7 +419,7 @@ function requestClose() {
 @keyframes stripe-in {
   from {
     opacity: 0;
-    transform: translateX(var(--shift));
+    transform: var(--stripe-offset);
   }
 
   to {
@@ -407,7 +431,7 @@ function requestClose() {
 @keyframes stripe-out {
   to {
     opacity: 0;
-    transform: translateX(var(--shift));
+    transform: var(--stripe-offset);
   }
 }
 
