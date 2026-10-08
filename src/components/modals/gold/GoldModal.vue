@@ -112,8 +112,15 @@ function closeOnBackdrop(event: MouseEvent) {
   color: var(--color-on-surface);
   overflow: hidden;
 
+  /* A checker of two translucent blacks, 4px a cell. */
   &::backdrop {
-    background: var(--color-backdrop);
+    background: conic-gradient(
+        var(--color-backdrop-strong) 25%,
+        var(--color-backdrop) 0 50%,
+        var(--color-backdrop-strong) 0 75%,
+        var(--color-backdrop) 0
+      )
+      0 0 / 8px 8px;
   }
 
   &[open] {

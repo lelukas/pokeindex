@@ -18,6 +18,8 @@ export const gold = {
     'icon-weight': '#000000',
     'icon-ability': '#000000',
     'icon-hidden-ability': '#000000',
+    backdrop: 'rgb(0 0 0 / 0.6)',         // Lighter tone of the modal overlay
+    'backdrop-strong': 'rgb(0 0 0 / 0.8)', // Darker tone: the two make a checker
   },
 
   // The badge is black with white text, so every type shares one color.
