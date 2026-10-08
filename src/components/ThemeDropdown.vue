@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Brush, Check, ChevronDown } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import AppIcon from '@/components/icons/AppIcon.vue'
 
 export interface ThemeOption {
   id: string
@@ -89,9 +89,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
       @click="open ? close(false) : show()"
       @keydown.down.prevent="show"
     >
-      <Brush class="trigger-icon" :size="16" />
+      <AppIcon class="trigger-icon" name="brush" :size="16" />
       <span class="trigger-label">{{ current?.label }}</span>
-      <ChevronDown class="trigger-icon trigger-chevron" :size="16" />
+      <AppIcon class="trigger-icon trigger-chevron" name="chevron-down" :size="16" />
     </button>
 
     <div v-if="open" :id="menuId" ref="menu" class="menu" role="menu" aria-label="Theme" @keydown="onMenuKeydown">
@@ -105,7 +105,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
         @click="pick(option.id)"
       >
         <span>{{ option.label }}</span>
-        <Check v-if="option.id === selected" :size="16" />
+        <AppIcon v-if="option.id === selected" name="check" :size="16" />
       </button>
     </div>
   </div>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { LucideIcon } from '@lucide/vue'
+import AppIcon, { type IconName } from '@/components/icons/AppIcon.vue'
 
 withDefaults(
   defineProps<{
     /** Accessible name. Required because the button has no visible text. */
     label: string
-    icon: LucideIcon
+    icon: IconName
     shape?: 'square' | 'round'
     /** `primary` is filled blue; `secondary` is outlined. */
     variant?: 'primary' | 'secondary'
@@ -21,7 +21,7 @@ withDefaults(
     type="button"
     :aria-label="label"
   >
-    <component :is="icon" />
+    <AppIcon :name="icon" />
   </button>
 </template>
 

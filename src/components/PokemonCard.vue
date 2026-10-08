@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Minus, Plus } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
@@ -50,7 +49,7 @@ const image = computed(() => imageOf(pokemon))
       <IconButton
         class="favorite"
         :label="favorite ? 'Remove from favorites' : 'Add to favorites'"
-        :icon="favorite ? Minus : Plus"
+        :icon="favorite ? 'minus' : 'plus'"
         shape="round"
         :variant="favorite ? 'primary' : 'secondary'"
         @click="emit('toggleFavorite')"

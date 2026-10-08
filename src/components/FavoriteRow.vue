@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Minus } from '@lucide/vue'
 import { computed, ref } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import TypeBadge from '@/components/TypeBadge.vue'
@@ -51,7 +50,7 @@ const image = computed(() => imageOf(pokemon))
     <IconButton
       class="remove"
       label="Remove from favorites"
-      :icon="Minus"
+      :icon="'minus'"
       shape="round"
       @click="emit('remove')"
     />
@@ -199,4 +198,6 @@ const image = computed(() => imageOf(pokemon))
     transform: translate(0.5rem, -50%);
   }
 }
+
+/* A flat list: the rows are divided by a line, and invert when pointed at or pressed. */
 </style>

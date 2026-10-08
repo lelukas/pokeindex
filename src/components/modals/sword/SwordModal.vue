@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { X } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import IconButton from '@/components/IconButton.vue'
 import { usePokemonExtras } from '@/components/modals/composables/usePokemonExtras'
@@ -140,7 +139,7 @@ function requestClose() {
         </div>
       </TabList>
     </div>
-    <IconButton class="close" label="Close" :icon="X" variant="primary" @click="requestClose" />
+    <IconButton class="close" label="Close" :icon="'x'" variant="primary" @click="requestClose" />
   </dialog>
 </template>
 

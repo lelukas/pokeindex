@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Star, Sun } from '@lucide/vue'
 import AppButton from '@/components/AppButton.vue'
+import AppIcon from '@/components/icons/AppIcon.vue'
 import IconButton from '@/components/IconButton.vue'
 import ThemeDropdown from '@/components/ThemeDropdown.vue'
 import { useTheme } from '@/composables/useTheme'
@@ -23,13 +23,13 @@ const { theme, themes } = useTheme()
     <h1 class="title">Pocket Pokédex</h1>
     <div class="actions">
       <AppButton class="favorites" variant="secondary" :selected="showingFavorites" @click="emit('toggleFavorites')">
-        <Star :size="16" aria-hidden="true" />
+        <AppIcon name="star" :size="16" />
         <span class="favorites-label">
           {{ showingFavorites ? 'See All Pokémons' : 'Show my favorites' }}
         </span>
       </AppButton>
       <ThemeDropdown v-model="theme" :options="themes" />
-      <IconButton label="Toggle mode" :icon="Sun" />
+      <IconButton label="Toggle mode" :icon="'sun'" />
     </div>
   </header>
 </template>
