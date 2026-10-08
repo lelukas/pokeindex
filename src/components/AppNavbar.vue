@@ -44,8 +44,8 @@ const { theme, themes } = useTheme()
 }
 
 .title {
-  font-size: var(--font-size-2xl);
-  line-height: var(--line-height-2xl);
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-on-canvas);
 
@@ -128,6 +128,16 @@ const { theme, themes } = useTheme()
 [data-theme='sword'] .title,
 [data-theme='gold'] .title {
   color: var(--color-on-accent);
+}
+
+[data-theme='gold'] .title {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+
+  @media (--md) {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
 }
 
 /* The app bar is black, so its buttons are white on black and invert on hover or when selected. */
