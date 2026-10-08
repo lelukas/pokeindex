@@ -92,6 +92,7 @@ const { description, classification, training, physical } = usePokemonAbout(
   flex-wrap: wrap;
   gap: var(--spacing-2);
   padding: var(--spacing-3) var(--spacing-4);
+  background: var(--color-surface);
 }
 
 /* Tables: the labels are the first column, on the section's gray, and the values the second, on white. */
