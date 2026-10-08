@@ -98,14 +98,12 @@ function onKeydown(event: KeyboardEvent) {
 [data-theme='sword'] .tab-list {
   gap: var(--spacing-2);
   padding: 0;
-  border-radius: 0;
   background: none;
 }
 
 [data-theme='sword'] .tab {
   block-size: 2.5rem; /* 40px */
   padding-block: 0;
-  border-radius: 0;
   background: var(--color-surface);
   color: var(--color-on-surface);
   font-size: var(--font-size-md);
@@ -145,7 +143,6 @@ function onKeydown(event: KeyboardEvent) {
   gap: var(--spacing-2);
   padding: 0;
   padding-inline-start: var(--spacing-3);
-  border-radius: 0;
   background: none;
 
   @media (--md) {
@@ -165,7 +162,6 @@ function onKeydown(event: KeyboardEvent) {
   gap: var(--spacing-2);
   block-size: 2.5rem; /* 40px */
   padding: var(--notch) var(--spacing-3) 0;
-  border-radius: 0;
   background: var(--color-primary);
   color: var(--color-on-primary);
   font-size: var(--font-size-md);

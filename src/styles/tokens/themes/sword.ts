@@ -13,6 +13,13 @@ export const sword = {
     'type-shade': 'rgb(0 0 0 / var(--color-shade-alpha))',  // Darker half of a type badge
   },
 
+  radius: {
+    sm: '0',
+    md: '0',
+    lg: '0',
+    full: '0',
+  },
+
   // Background color of each Sword / Shield type icon (PokéAPI sprites), so a badge blends with its icon.
   type: {
     normal: '#9099a1',

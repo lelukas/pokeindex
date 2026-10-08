@@ -61,7 +61,6 @@ defineProps<{
   padding-block: 0;
   padding-inline: 2.75rem 0.625rem;
   border: var(--border-width-2) solid var(--tone);
-  border-radius: 0;
   color: var(--color-on-canvas);
   text-transform: uppercase;
 
