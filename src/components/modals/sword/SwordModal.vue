@@ -151,12 +151,16 @@ function requestClose() {
   max-inline-size: none;
   max-block-size: none;
   margin: 0;
-  padding: var(--spacing-6);
+  padding: var(--spacing-4);
   border: 0;
   background: var(--color-surface);
   color: var(--color-on-surface);
   overflow: hidden;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  --artwork-size: 22dvh;
   --slant: calc(100dvh * 0.43);
   --shift: 7rem;
   --stripe-front: 0.54;
@@ -165,6 +169,11 @@ function requestClose() {
   --back-edge: calc(100% * var(--stripe-back) + var(--shift) * (1 - var(--stripe-back)));
   /* The gradient spans from the lowest point of the back stripe's edge to the right side. */
   --backdrop-width: min(100%, calc(100% * (1 - var(--stripe-back)) + var(--slant)));
+
+  @media (--lg) {
+    display: block;
+    padding: var(--spacing-6);
+  }
 
   /* Two stripes aligned to the left, cut at the same slant: the darker one sits behind the lighter one.
      `--stripe-*` is how far across the dialog each one reaches. They also run `--shift` past the left
@@ -316,29 +325,54 @@ function requestClose() {
 }
 
 .artwork {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
-  inline-size: calc(100% * (1 - var(--stripe-front)));
+  flex: none;
+  block-size: var(--artwork-size);
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+
+  @media (--lg) {
+    position: absolute;
+    grid-template: none;
+    inset-block: 0;
+    inset-inline-end: 0;
+    block-size: auto;
+    inline-size: calc(100% * (1 - var(--stripe-front)));
+  }
 }
 
 .artwork-image {
-  inline-size: min(70%, 32rem);
-  block-size: auto;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+
+  @media (--lg) {
+    inline-size: min(70%, 32rem);
+    block-size: auto;
+  }
 }
 
 .content {
-  position: absolute;
-  inset-inline-start: var(--spacing-6);
-  inline-size: 40%;
+  flex: 1;
+  min-block-size: 0;
+
+  @media (--lg) {
+    position: absolute;
+    inset-inline-start: var(--spacing-6);
+    inline-size: 40%;
+  }
 }
 
 .panel {
-  /* What is left of the viewport under the tabs: the dialog padding twice, the tabs and their gap. */
-  max-block-size: calc(100dvh - 3 * var(--spacing-6) - 2.5rem);
+  /* What is left of the viewport under the tabs: the padding twice, the artwork, the tabs and their gaps. */
+  max-block-size: calc(
+    100dvh - 3 * var(--spacing-4) - var(--artwork-size) - 2.5rem - var(--spacing-6)
+  );
   overflow-y: auto;
+
+  @media (--lg) {
+    max-block-size: calc(100dvh - 3 * var(--spacing-6) - 2.5rem);
+  }
   background: var(--color-surface-muted);
 }
 
@@ -349,8 +383,13 @@ function requestClose() {
 
 .close {
   position: absolute;
-  inset-block-start: var(--spacing-6);
-  inset-inline-end: var(--spacing-6);
+  inset-block-start: var(--spacing-4);
+  inset-inline-end: var(--spacing-4);
+
+  @media (--lg) {
+    inset-block-start: var(--spacing-6);
+    inset-inline-end: var(--spacing-6);
+  }
 }
 
 @keyframes stripe-in {
