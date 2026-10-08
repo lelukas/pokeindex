@@ -338,14 +338,32 @@ function requestClose() {
 
 .pokeball {
   position: absolute;
-  z-index: -1;
-  inset-block-end: -8rem;
-  inset-inline-end: -4rem;
-  inline-size: 45rem; /* 400px */
+  z-index: -3;
+  inset-block-end: -3rem;
+  inset-inline-end: -6rem;
+  inline-size: 28rem;
   pointer-events: none;
   user-select: none;
   transform: rotate(-25deg);
   opacity: 0.5;
+
+  @media (--md) {
+    inset-block-end: -8rem;
+    inset-inline-end: -7rem;
+    inline-size: 38rem;
+  }
+
+  @media (--lg) {
+    inset-block-end: -8rem;
+    inset-inline-end: -4rem;
+    inline-size: 40rem;
+  }
+
+  @media (--xl) {
+    inset-block-end: -8rem;
+    inset-inline-end: -4rem;
+    inline-size: 43rem;
+  }
 }
 
 .artwork {
