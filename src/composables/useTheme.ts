@@ -1,7 +1,7 @@
 import { ref, watch } from 'vue'
 
 export const THEMES = [
-  { id: 'default', label: 'Default' },
+  { id: 'default', label: 'Default Theme' },
   { id: 'sword', label: 'Pokémon Sword / Shield' },
   { id: 'gold', label: 'Pokémon Gold / Silver' },
 ]
