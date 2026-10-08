@@ -89,6 +89,13 @@ export interface PokemonSprites {
       front_default: string | null
     }
   }
+  versions: {
+    'generation-ii': {
+      gold: {
+        front_default: string | null
+      }
+    }
+  }
 }
 
 /** GET /pokemon/{id or name}. Height is in decimetres, weight in hectograms. */

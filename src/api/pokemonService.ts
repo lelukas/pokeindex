@@ -17,6 +17,9 @@ const HIDDEN_TYPES = new Set(['stellar', 'unknown', 'shadow'])
 
 export const DEFAULT_PAGE_SIZE = 40
 
+/** The last Pokémon with a sprite in the Gen II games. */
+const LAST_GEN_II_ID = 251
+
 export interface LevelUpMove {
   name: string
   level: number
@@ -70,6 +73,16 @@ export const pokemonService = {
   /** Artwork URL built from the id, so cards need no detail request to show an image. */
   getArtworkUrl(id: number) {
     return `${SPRITES_URL}/other/official-artwork/${id}.png`
+  },
+
+  /**
+   * Pixel sprite built from the id: the Gold version for the Gen II Pokémon, the default
+   * front sprite for the ones after them.
+   */
+  getSpriteUrl(id: number) {
+    return id <= LAST_GEN_II_ID
+      ? `${SPRITES_URL}/versions/generation-ii/gold/${id}.png`
+      : `${SPRITES_URL}/${id}.png`
   },
 
   /** Latest English flavor text, with the API's line/form feeds collapsed to spaces. */
