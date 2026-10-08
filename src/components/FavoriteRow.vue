@@ -199,29 +199,39 @@ const image = computed(() => imageOf(pokemon))
   }
 }
 
-/* A flat list: the rows are divided by a line, and invert when pointed at or pressed. */
+/* A flat list: the rows are divided by a line in the middle of the gap between them, and get a thick black frame when pointed at or pressed. */
 [data-theme='gold'] .row {
   padding: var(--spacing-2);
   border: 0;
-  border-block-end: var(--border-width-1) solid var(--color-line-muted);
-  background: var(--row-bg, transparent);
+  background: transparent;
   box-shadow: none;
-  color: var(--row-fg, inherit);
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(-1 * (var(--spacing-3) + var(--border-width-1)) / 2);
+    block-size: var(--border-width-1);
+    background: var(--color-line-muted);
+    pointer-events: none;
+  }
 
   @media (hover: hover) {
     &:hover {
-      --row-bg: var(--color-primary);
-      --row-fg: var(--color-on-primary);
-      --row-muted: var(--color-line-muted);
+      box-shadow: 0 0 0 var(--spacing-2) var(--color-line);
 
-      box-shadow: none;
+      &::after {
+        content: none;
+      }
     }
   }
 
   &:active {
-    --row-bg: var(--color-primary);
-    --row-fg: var(--color-on-primary);
-    --row-muted: var(--color-line-muted);
+    box-shadow: 0 0 0 var(--spacing-2) var(--color-line);
+
+    &::after {
+      content: none;
+    }
   }
 }
 
@@ -231,24 +241,10 @@ const image = computed(() => imageOf(pokemon))
   row-gap: 0;
 }
 
-[data-theme='gold'] .name {
-  color: var(--row-fg, var(--color-on-canvas));
-}
-
-[data-theme='gold'] .number {
-  color: var(--row-muted, var(--color-on-surface-muted));
-}
-
-[data-theme='gold'] .remove {
-  border-color: var(--row-fg, var(--color-line));
-  background: var(--row-bg, var(--color-surface));
-  color: var(--row-fg, var(--color-primary));
-}
-
 [data-theme='gold'] .image {
   inline-size: 3.5rem; /* 56px */
   block-size: 3.5rem;
-  border: var(--border-width-1) solid currentColor;
+  border: var(--border-width-1) solid var(--color-line);
   background: var(--color-surface);
 
   img {
