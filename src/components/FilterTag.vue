@@ -49,7 +49,7 @@ defineProps<{
 }
 
 [data-theme='sword'] .filter-tag {
-  --cut: 0.625rem;
+  --cut: var(--slant-md);
   --piece: 2rem;
   --tone: color-mix(in srgb, var(--tag-color), black calc(var(--color-shade-alpha) * 100%));
 

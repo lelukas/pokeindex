@@ -117,7 +117,7 @@ const { theme, themes } = useTheme()
     inset-block: calc(-1 * var(--spacing-8)) calc(-1 * var(--spacing-4));
     inset-inline: calc((100% - 100vw) / 2) calc(100% - 20rem);
     background: var(--color-accent-dark);
-    clip-path: polygon(0 0, 100% 0, calc(100% - 2.4rem) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant-lg)) 100%, 0 100%);
   }
 }
 

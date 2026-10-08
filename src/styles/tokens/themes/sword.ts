@@ -20,6 +20,13 @@ export const sword = {
     full: '0',
   },
 
+  // How far the diagonal edge of a slanted piece (type badge, tab, filter tag, app bar) cuts into it.
+  slant: {
+    sm: '0.5rem',
+    md: '0.625rem',
+    lg: '2.4rem',
+  },
+
   // Background color of each Sword / Shield type icon (PokéAPI sprites), so a badge blends with its icon.
   type: {
     normal: '#9099a1',

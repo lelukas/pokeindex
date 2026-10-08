@@ -57,7 +57,7 @@ const { type, size = 'sm' } = defineProps<{
     inset-block: 0;
     inset-inline: 1.5rem 0;
     background: var(--color-type-shade);
-    clip-path: polygon(0.5rem 0, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(var(--slant-sm) 0, 100% 0, 100% 100%, 0 100%);
   }
 
   &::after {
@@ -78,7 +78,7 @@ const { type, size = 'sm' } = defineProps<{
 
   &::before {
     inset-inline-start: 2rem;
-    clip-path: polygon(0.625rem 0, 100% 0, 100% 100%, 0 100%);
+    clip-path: polygon(var(--slant-md) 0, 100% 0, 100% 100%, 0 100%);
   }
 
   &::after {

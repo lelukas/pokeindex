@@ -109,7 +109,7 @@ function onKeydown(event: KeyboardEvent) {
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  clip-path: polygon(0.625rem 0, 100% 0, calc(100% - 0.625rem) 100%, 0 100%);
+  clip-path: polygon(var(--slant-md) 0, 100% 0, calc(100% - var(--slant-md)) 100%, 0 100%);
 
   /* The slant cuts an outline, so focus is an inset ring. */
   &:focus-visible {
