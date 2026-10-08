@@ -37,10 +37,25 @@ const image = computed(() => imageOf(props.pokemon))
 const number = computed(() => `No.${String(props.pokemon.id).padStart(3, '0')}`)
 
 onMounted(() => dialog.value?.showModal())
+
+/** A click on the backdrop lands on the dialog itself, so tell it apart from one on its padding by position. */
+function closeOnBackdrop(event: MouseEvent) {
+  const box = dialog.value?.getBoundingClientRect()
+  if (!box) return
+  const outside =
+    event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom
+  if (outside) dialog.value?.close()
+}
 </script>
 
 <template>
-  <dialog ref="dialog" class="gold-modal" :aria-label="pokemon.name" @close="emit('close')">
+  <dialog
+    ref="dialog"
+    class="gold-modal"
+    :aria-label="pokemon.name"
+    @click="closeOnBackdrop"
+    @close="emit('close')"
+  >
     <header class="header">
       <div class="top">
         <span class="number">{{ number }}</span>
@@ -85,15 +100,21 @@ onMounted(() => dialog.value?.showModal())
 
 <style scoped>
 .gold-modal {
-  inline-size: 100%;
-  block-size: 100dvh;
+  inline-size: 90dvw;
+  block-size: 90dvh;
   max-inline-size: none;
   max-block-size: none;
-  margin: 0;
+  margin: auto;
   padding: var(--spacing-4);
-  border: 0;
+  border: var(--border-width-2) solid var(--color-line);
   background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   color: var(--color-on-surface);
+  overflow: hidden;
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
 
   &[open] {
     display: flex;
@@ -101,7 +122,13 @@ onMounted(() => dialog.value?.showModal())
     gap: var(--spacing-4);
   }
 
+  /* A square, like the game's windows, as large as the viewport allows. On a short viewport it
+     keeps a minimum width and becomes a rectangle. */
   @media (--md) {
+    --size: min(90dvh, 90dvw, 50rem);
+
+    inline-size: max(var(--size), min(90dvw, 40rem));
+    block-size: var(--size);
     padding: var(--spacing-8);
 
     &[open] {
