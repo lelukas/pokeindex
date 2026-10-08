@@ -96,6 +96,7 @@ const { theme, themes } = useTheme()
 [data-theme='sword'] .navbar,
 [data-theme='gold'] .navbar {
   position: relative;
+  z-index: 1;
   isolation: isolate;
 
   &::before {
