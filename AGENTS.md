@@ -25,7 +25,8 @@ scripts/           Build scripts (token generation)
 src/
   api/             PokéAPI calls
   components/
-    modals/        Pokémon details dialogs, one folder per theme (default/, sword/),
+    icons/         AppIcon (line icons, or pixel icons in the Gold theme) and PixelIcon
+    modals/        Pokémon details dialogs, one folder per theme (default/, sword/, gold/),
                    with the tab list and the composables only the dialogs use
   composables/     Composables shared by the app
   styles/
