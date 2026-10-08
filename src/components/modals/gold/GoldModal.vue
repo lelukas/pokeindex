@@ -24,6 +24,19 @@ const TABS = [
   { id: 'about', label: 'About' },
 ]
 
+/** How long the backdrop takes to fade in. */
+const BACKDROP_DURATION = 300
+/** How many frames the backdrop fade has: fewer is choppier. */
+const BACKDROP_STEPS = 4
+/** How long after the backdrop starts the dialog starts to appear. */
+const MODAL_DELAY = 150
+/** How long the dialog takes to grow to its size. */
+const MODAL_DURATION = 300
+/** How many frames the dialog's growth has: fewer is choppier. */
+const MODAL_STEPS = 4
+/** The size the dialog starts at, as a share of its own. */
+const MODAL_SCALE_FROM = 0.6
+
 const dialog = ref<HTMLDialogElement>()
 const tab = ref('stats')
 const { species, evolutions, loading, error } = usePokemonExtras(toRef(props, 'pokemon'))
@@ -53,6 +66,14 @@ function closeOnBackdrop(event: MouseEvent) {
     ref="dialog"
     class="gold-modal"
     :aria-label="pokemon.name"
+    :style="{
+      '--backdrop-duration': `${BACKDROP_DURATION}ms`,
+      '--backdrop-steps': BACKDROP_STEPS,
+      '--modal-delay': `${MODAL_DELAY}ms`,
+      '--modal-duration': `${MODAL_DURATION}ms`,
+      '--modal-steps': MODAL_STEPS,
+      '--modal-scale-from': MODAL_SCALE_FROM,
+    }"
     @click="closeOnBackdrop"
     @close="emit('close')"
   >
@@ -121,12 +142,22 @@ function closeOnBackdrop(event: MouseEvent) {
         var(--color-backdrop) 0
       )
       0 0 / 8px 8px;
+    backdrop-filter: grayscale(1);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: backdrop-in var(--backdrop-duration) steps(var(--backdrop-steps), jump-start) both;
+    }
   }
 
   &[open] {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-4);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: modal-in var(--modal-duration) steps(var(--modal-steps), jump-start)
+        var(--modal-delay) both;
+    }
   }
 
   /* A square, like the game's windows, as large as the viewport allows. On a short viewport it
@@ -282,6 +313,26 @@ function closeOnBackdrop(event: MouseEvent) {
 
   @media (--md) {
     padding: var(--spacing-6) var(--spacing-8);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    transform: scale(var(--modal-scale-from));
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 </style>
