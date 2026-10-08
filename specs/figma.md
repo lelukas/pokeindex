@@ -93,7 +93,7 @@ is Lucide's default 2px stroke on its 24px grid, scaled.
 ## From Figma to code
 
 - Use tokens, not raw values. Figma colors, radii and spacing map to the tokens in
-  `src/styles/tokens.ts`. See [css.md](css.md) for the full rules.
+  `src/styles/tokens/`. See [css.md](css.md) for the full rules.
 - Figma paddings include the 1px border. Subtract it before choosing a spacing token.
 - If a Figma value has no token, check whether it should become one before using
   `rem`.

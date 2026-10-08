@@ -1,4 +1,5 @@
-// Single source of truth for the design tokens. Edit here and run `npm run tokens`.
+// The design tokens every theme starts from. Edit here and run `npm run tokens`.
+// Per-theme overrides are in `themes/`, one file each.
 // Keys with a dot (e.g. '0.5') become `--spacing-0-5` in CSS and `Spacing0_5` in TS.
 // `Figma:` comments give the style name in the design file, for traceability.
 
@@ -121,44 +122,9 @@ export const tokens = {
 } as const
 
 /**
- * Per-theme overrides, emitted under `[data-theme='<name>']`. Same groups and keys as
- * `tokens`, but only the values that differ: the rest are inherited from `:root`.
- * A key that is not in `tokens` (like `type-shade`) is only for that theme's own rules.
+ * The shape of a theme file: groups of overrides, emitted under `[data-theme='<name>']`.
+ * Same groups and keys as `tokens`, but only the values that differ: the rest are inherited
+ * from `:root`. A key that is not in `tokens` (like `type-shade`) is only for that theme's own rules.
  */
-export const themes = {
-  sword: {
-    color: {
-      primary: '#000000',                 // Card hover border, buttons, focus
-      'surface-muted': '#ebece9',         // Card header and footer, tablist, bar track
-      'line-muted': '#e2e2e2',            // Divider between the labels of a table
-      accent: '#e63948',                  // Dialog front stripe, app bar
-      'on-accent': '#ffffff',             // Text on the app bar
-      'accent-dark': '#ca2d39',           // Dialog back stripe
-      'primary-hover': '#404040',
-      'shade-alpha': '0.45',              // How much black darkens a type color
-      'type-shade': 'rgb(0 0 0 / var(--color-shade-alpha))',  // Darker half of a type badge
-    },
+export type ThemeOverrides = Record<string, Record<string, string | number>>
 
-    // Background color of each Sword / Shield type icon (PokéAPI sprites), so a badge blends with its icon.
-    type: {
-      normal: '#9099a1',
-      fire: '#ff9c54',
-      water: '#4d90d5',
-      electric: '#f3d23b',
-      grass: '#63bb5b',
-      ice: '#74cec0',
-      fighting: '#ce4069',
-      poison: '#ab6ac8',
-      ground: '#d97746',
-      flying: '#8fa8dd',
-      psychic: '#f97176',
-      bug: '#90c12c',
-      rock: '#c7b78b',
-      ghost: '#5269ac',
-      dragon: '#0a6dc4',
-      dark: '#5a5366',
-      steel: '#5a8ea1',
-      fairy: '#ec8fe6',
-    },
-  },
-} as const

@@ -55,9 +55,9 @@ BEM with a unique namespace is mandatory. Generic names collide.
 
 ## Design tokens
 
-Tokens live in `src/styles/tokens.ts` and are generated into
+Tokens live in `src/styles/tokens/` (`base.ts`, plus one file per theme in `themes/`) and are generated into
 `src/styles/generated/` by `npm run tokens`. **Never edit the generated files.**
-To add or change a value, edit `tokens.ts` and run `npm run tokens`.
+To add or change a value, edit the file in `tokens/` and run `npm run tokens`.
 
 | Group          | CSS variable                      | Notes                                                    |
 | -------------- | --------------------------------- | -------------------------------------------------------- |
@@ -135,7 +135,7 @@ the component to larger screens.
 
 ### Breakpoints
 
-Defined in `src/styles/tokens.ts` and generated into
+Defined in `src/styles/tokens/base.ts` and generated into
 `src/styles/generated/breakpoints.pcss` as custom media:
 
 | Name   | Query              |

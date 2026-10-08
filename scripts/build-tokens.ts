@@ -1,10 +1,10 @@
 import { writeFile } from 'node:fs/promises'
 import StyleDictionary from 'style-dictionary'
 import type { TransformedToken } from 'style-dictionary/types'
-import { themes, tokens } from '../src/styles/tokens.ts'
+import { themes, tokens } from '../src/styles/tokens/index.ts'
 
 const OUT_DIR = 'src/styles/generated/'
-const HEADER = 'Do not edit directly. Generated from src/styles/tokens.ts by scripts/build-tokens.ts'
+const HEADER = 'Do not edit directly. Generated from src/styles/tokens/ by scripts/build-tokens.ts'
 
 // Groups whose value becomes a number in TS (spacing in rem, plain weights).
 const NUMERIC_GROUPS = new Set(['spacing', 'font-weight'])

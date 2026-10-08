@@ -13,7 +13,7 @@ detailed rules live in `specs/` and are linked below.
 
 | Command            | What it does                                        |
 | ------------------ | --------------------------------------------------- |
-| `npm run tokens`   | Generate `src/styles/generated/` from `tokens.ts`   |
+| `npm run tokens`   | Generate `src/styles/generated/` from `tokens/`      |
 | `npm run dev`      | Run `tokens`, then start the dev server             |
 | `npm run build`    | Run `tokens`, type-check, then build for production |
 
@@ -29,7 +29,8 @@ src/
                    with the tab list and the composables only the dialogs use
   composables/     Composables shared by the app
   styles/
-    tokens.ts      Single source of truth for design tokens
+    tokens/        Single source of truth for design tokens: base.ts, and one file
+                   per theme in themes/
     global.css     Reset and base styles
     mixins.pcss    Reusable layout mixins
     generated/     Build output. Gitignored, never edit by hand
@@ -50,5 +51,5 @@ Read the relevant spec before working in its area.
 ## Ground rules
 
 - Do not commit, push, amend, or force-push unless explicitly asked.
-- Never edit `src/styles/generated/`. Change `src/styles/tokens.ts` and run `npm run tokens`.
+- Never edit `src/styles/generated/`. Change `src/styles/tokens/` and run `npm run tokens`.
 - Do not add dependencies without saying why.
