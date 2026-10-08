@@ -3,13 +3,15 @@ withDefaults(
   defineProps<{
     /** `primary` is the filled blue call to action; `secondary` is the outlined toolbar button. */
     variant?: 'primary' | 'secondary'
+    /** Marks the button as the active view. Colors the slotted icon on `secondary`. */
+    selected?: boolean
   }>(),
-  { variant: 'primary' },
+  { variant: 'primary', selected: false },
 )
 </script>
 
 <template>
-  <button class="button" :class="`button--${variant}`" type="button">
+  <button class="button" :class="[`button--${variant}`, { 'button--selected': selected }]" type="button">
     <slot />
   </button>
 </template>
@@ -57,5 +59,13 @@ withDefaults(
     background: var(--color-surface-muted);
     color: var(--color-primary);
   }
+
+  &.button--selected :slotted(svg) {
+    color: var(--color-primary);
+  }
+}
+
+[data-theme='sword'] .button--secondary.button--selected :slotted(svg) {
+  color: var(--color-accent);
 }
 </style>

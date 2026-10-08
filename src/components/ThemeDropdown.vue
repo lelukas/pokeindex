@@ -83,14 +83,15 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
       class="trigger"
       type="button"
       aria-haspopup="menu"
+      :aria-label="`Theme: ${current?.label}`"
       :aria-expanded="open"
       :aria-controls="open ? menuId : undefined"
       @click="open ? close(false) : show()"
       @keydown.down.prevent="show"
     >
       <Brush class="trigger-icon" :size="16" />
-      <span>{{ current?.label }}</span>
-      <ChevronDown class="trigger-icon" :size="16" />
+      <span class="trigger-label">{{ current?.label }}</span>
+      <ChevronDown class="trigger-icon trigger-chevron" :size="16" />
     </button>
 
     <div v-if="open" :id="menuId" ref="menu" class="menu" role="menu" aria-label="Theme" @keydown="onMenuKeydown">
@@ -119,7 +120,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
   display: flex;
   align-items: center;
   gap: var(--spacing-2);
-  block-size: 2.25rem; /* 36px */
+  block-size: 2.5rem; /* 40px, same as the other navbar buttons */
   padding-inline: var(--spacing-3);
   border: var(--border-width-1) solid var(--color-line);
   border-radius: var(--radius-md);
@@ -144,6 +145,36 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown)
 
 .trigger-icon {
   color: var(--color-primary);
+}
+
+[data-theme='sword'] .trigger-icon {
+  color: var(--color-accent);
+}
+
+/* Icon only on small screens; the label stays available to screen readers. */
+.trigger-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  @media (--md) {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+.trigger-chevron {
+  display: none;
+
+  @media (--md) {
+    display: block;
+  }
 }
 
 .menu {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Sun } from '@lucide/vue'
+import { Star, Sun } from '@lucide/vue'
 import AppButton from '@/components/AppButton.vue'
 import IconButton from '@/components/IconButton.vue'
 import ThemeDropdown from '@/components/ThemeDropdown.vue'
@@ -22,8 +22,11 @@ const { theme, themes } = useTheme()
   <header class="navbar">
     <h1 class="title">Pocket Pokédex</h1>
     <div class="actions">
-      <AppButton variant="secondary" @click="emit('toggleFavorites')">
-        {{ showingFavorites ? 'See All Pokémons' : 'Show my favorites' }}
+      <AppButton class="favorites" variant="secondary" :selected="showingFavorites" @click="emit('toggleFavorites')">
+        <Star :size="16" aria-hidden="true" />
+        <span class="favorites-label">
+          {{ showingFavorites ? 'See All Pokémons' : 'Show my favorites' }}
+        </span>
       </AppButton>
       <ThemeDropdown v-model="theme" :options="themes" />
       <IconButton label="Toggle mode" :icon="Sun" />
@@ -41,16 +44,53 @@ const { theme, themes } = useTheme()
 }
 
 .title {
-  font-size: var(--font-size-3xl);
-  line-height: var(--line-height-3xl);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-2xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-on-canvas);
+
+  @media (--md) {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
 }
 
 .actions {
   display: flex;
   align-items: center;
   gap: var(--spacing-3);
+}
+
+.actions .favorites {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  inline-size: 2.5rem; /* 40px, same as the mode toggle */
+  padding-inline: 0;
+
+  @media (--md) {
+    inline-size: auto;
+    padding-inline: var(--spacing-4);
+  }
+}
+
+/* Icon only on small screens; the text stays available to screen readers. */
+.favorites-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  @media (--md) {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
 }
 
 [data-theme='sword'] .navbar {
