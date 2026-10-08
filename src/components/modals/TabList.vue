@@ -191,7 +191,6 @@ function onKeydown(event: KeyboardEvent) {
     z-index: -1;
     inset: var(--notch) var(--notch) 0;
     background: var(--fill);
-    clip-path: inherit;
   }
 
   /* The notched shape cuts an outline, so focus is a ring inside the fill. */
@@ -209,6 +208,7 @@ function onKeydown(event: KeyboardEvent) {
   --ring: var(--color-primary);
 
   block-size: 3rem; /* 48px */
+  box-shadow: none;
   margin-block-end: calc(-1 * var(--border-width-2));
   color: var(--color-on-surface);
   font-weight: var(--font-weight-semibold);
