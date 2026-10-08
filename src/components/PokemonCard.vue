@@ -89,27 +89,7 @@ const image = computed(() => imageOf(pokemon))
   padding: 0;
   background: var(--color-surface-muted);
 
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: 0 0 0 var(--border-width-3) var(--color-primary);
-
-      &::before {
-        content: '';
-        position: absolute;
-        inset-block-start: 50%;
-        inset-inline-start: -40px;
-        inline-size: 4rem;
-        aspect-ratio: 49.17 / 60.71;
-        background: url('/sword-chevron-selector.svg') center / contain no-repeat;
-        transform: translateY(-50%);
-        pointer-events: none;
-
-        @media (prefers-reduced-motion: no-preference) {
-          animation: chevron-nudge 0.3s ease-in-out infinite alternate;
-        }
-      }
-    }
-  }
+  @mixin sword-selector -40px;
 }
 
 [data-theme='sword'] .header,
@@ -127,16 +107,6 @@ const image = computed(() => imageOf(pokemon))
 
 [data-theme='sword'] .image {
   margin-block: var(--spacing-2);
-}
-
-@keyframes chevron-nudge {
-  from {
-    transform: translate(0, -50%);
-  }
-
-  to {
-    transform: translate(0.5rem, -50%);
-  }
 }
 
 .card--hidden {

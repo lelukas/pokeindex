@@ -44,3 +44,13 @@ body:has(dialog[open]:not([data-scroll-released])) {
 [data-theme='gold'] img {
   image-rendering: pixelated;
 }
+
+@keyframes chevron-nudge {
+  from {
+    transform: translate(0, -50%);
+  }
+
+  to {
+    transform: translate(0.5rem, -50%);
+  }
+}

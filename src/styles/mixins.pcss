@@ -27,3 +27,29 @@
     grid-template-columns: repeat(5, minmax(0, var(--size-card)));
   }
 }
+
+/* The black frame and the nudging chevron shown on a Sword card or row when it is pointed at.
+   `$offset` is how far left of the element the chevron sits. */
+@define-mixin sword-selector $offset {
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: 0 0 0 var(--border-width-3) var(--color-primary);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: $offset;
+        inline-size: 4rem;
+        aspect-ratio: 49.17 / 60.71;
+        background: url('/sword-chevron-selector.svg') center / contain no-repeat;
+        transform: translateY(-50%);
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: no-preference) {
+          animation: chevron-nudge 0.3s ease-in-out infinite alternate;
+        }
+      }
+    }
+  }
+}
