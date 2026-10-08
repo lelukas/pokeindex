@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 export const THEMES = [
   { id: 'default', label: 'Default' },
   { id: 'sword', label: 'Pokémon Sword / Shield' },
+  { id: 'gold', label: 'Pokémon Gold / Silver' },
 ]
 
 /** Module scope: every `useTheme()` call shares this state, like a Pinia store. */

@@ -15,8 +15,8 @@ import type { Pokemon } from '@/types/pokeapi'
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 const { theme } = useTheme()
-/** The default modal flips out of the card, so the card hides. The Sword one fades in over the page. */
-const flips = computed(() => theme.value !== 'sword')
+/** The default modal flips out of the card, so the card hides. The others open over the page. */
+const flips = computed(() => theme.value === 'default')
 
 const { ids: favoriteIds, isFavorite, toggle, remove } = useFavorites()
 const showingFavorites = ref(false)
@@ -50,7 +50,20 @@ const visibleFavorites = computed(() => favorites.value.filter(matchesSelectedTy
 
 const controller = new AbortController()
 
+/** Loads the Gold font once the app is up, so it is ready by the time the theme is picked. */
+async function preloadGoldFont() {
+  await Promise.all([
+    import('@fontsource/silkscreen/400.css'),
+    import('@fontsource/silkscreen/700.css'),
+  ])
+  await Promise.all([
+    document.fonts.load('400 1em Silkscreen'),
+    document.fonts.load('700 1em Silkscreen'),
+  ])
+}
+
 onMounted(async () => {
+  preloadGoldFont().catch(console.error)
   try {
     const list = await pokemonService.getTypes(controller.signal)
     types.value = list.map((type) => type.name)
