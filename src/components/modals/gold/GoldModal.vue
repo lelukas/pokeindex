@@ -1,0 +1,253 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, toRef } from 'vue'
+import IconButton from '@/components/IconButton.vue'
+import AboutTab from '@/components/modals/gold/AboutTab.vue'
+import MovesTab from '@/components/modals/gold/MovesTab.vue'
+import StatsTab from '@/components/modals/gold/StatsTab.vue'
+import { usePokemonAbout } from '@/components/modals/composables/usePokemonAbout'
+import { usePokemonExtras } from '@/components/modals/composables/usePokemonExtras'
+import TabList from '@/components/modals/TabList.vue'
+import TypeBadge from '@/components/TypeBadge.vue'
+import { usePokemonImage } from '@/composables/usePokemonImage'
+import type { Pokemon } from '@/types/pokeapi'
+
+const props = defineProps<{ pokemon: Pokemon }>()
+
+const emit = defineEmits<{
+  /** The dialog closed, by the button or Escape. */
+  close: []
+}>()
+
+const TABS = [
+  { id: 'stats', label: 'Stats' },
+  { id: 'moves', label: 'Moves' },
+  { id: 'about', label: 'About' },
+]
+
+const dialog = ref<HTMLDialogElement>()
+const tab = ref('stats')
+const { species, evolutions, loading, error } = usePokemonExtras(toRef(props, 'pokemon'))
+const { classification } = usePokemonAbout(
+  () => props.pokemon,
+  () => species.value,
+)
+const { imageOf } = usePokemonImage()
+
+const image = computed(() => imageOf(props.pokemon))
+const number = computed(() => `No.${String(props.pokemon.id).padStart(3, '0')}`)
+
+onMounted(() => dialog.value?.showModal())
+</script>
+
+<template>
+  <dialog ref="dialog" class="gold-modal" :aria-label="pokemon.name" @close="emit('close')">
+    <header class="header">
+      <div class="top">
+        <span class="number">{{ number }}</span>
+        <IconButton label="Close" icon="x" @click="dialog?.close()" />
+      </div>
+
+      <div class="portrait">
+        <div class="portrait-box">
+          <img v-if="image" class="portrait-image" :src="image" :alt="pokemon.name" />
+        </div>
+      </div>
+
+      <div class="info">
+        <h2 class="name">{{ pokemon.name }}</h2>
+        <p class="classification">{{ classification }}</p>
+        <div class="types">
+          <TypeBadge v-for="slot in pokemon.types" :key="slot.slot" :type="slot.type.name" size="md" />
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <TabList v-model="tab" :tabs="TABS">
+        <div class="panel">
+          <KeepAlive>
+            <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" />
+            <MovesTab v-else-if="tab === 'moves'" :pokemon="pokemon" />
+            <AboutTab
+              v-else
+              :pokemon="pokemon"
+              :species="species"
+              :evolutions="evolutions"
+              :loading="loading"
+              :error="error"
+            />
+          </KeepAlive>
+        </div>
+      </TabList>
+    </div>
+  </dialog>
+</template>
+
+<style scoped>
+.gold-modal {
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: var(--spacing-4);
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+
+  @media (--md) {
+    padding: var(--spacing-8);
+
+    &[open] {
+      gap: var(--spacing-6);
+    }
+  }
+}
+
+.header {
+  display: grid;
+  flex: none;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'top top'
+    'portrait info';
+  gap: var(--spacing-4);
+
+  @media (--md) {
+    grid-template-areas:
+      'portrait top'
+      'portrait info';
+    grid-template-rows: auto 1fr;
+    gap: var(--spacing-4) var(--spacing-8);
+  }
+}
+
+.top {
+  display: flex;
+  grid-area: top;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+
+  @media (--md) {
+    align-items: flex-start;
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+}
+
+.portrait {
+  grid-area: portrait;
+  inline-size: 8rem; /* 128px */
+  block-size: 8rem;
+  padding: var(--spacing-2);
+  border: var(--border-width-2) solid var(--color-line);
+  box-shadow: var(--shadow-card);
+
+  @media (--md) {
+    inline-size: 17.5rem; /* 280px */
+    block-size: 17.5rem;
+    padding: var(--spacing-4);
+  }
+}
+
+.portrait-box {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  border: var(--border-width-1) solid var(--color-line);
+}
+
+/* A whole multiple of the 40px Gen II sprites: 2x, then 5x. */
+.portrait-image {
+  inline-size: 5rem;
+  block-size: 5rem;
+  object-fit: contain;
+
+  @media (--md) {
+    inline-size: 12.5rem;
+    block-size: 12.5rem;
+  }
+}
+
+.info {
+  display: flex;
+  grid-area: info;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-inline-size: 0;
+
+  @media (--md) {
+    gap: var(--spacing-4);
+  }
+}
+
+.name {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-lg);
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+
+  @media (--md) {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-3xl);
+  }
+}
+
+.classification {
+  min-block-size: var(--line-height-md);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-md);
+
+  @media (--md) {
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-lg);
+  }
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-block-start: auto;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+
+  :deep(.tabs) {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  :deep([role='tabpanel']) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+}
+
+.panel {
+  flex: 1;
+  min-block-size: 0;
+  padding: var(--spacing-4);
+  border: var(--border-width-2) solid var(--color-line);
+  background: var(--color-surface);
+  overflow-y: auto;
+
+  @media (--md) {
+    padding: var(--spacing-6) var(--spacing-8);
+  }
+}
+</style>
