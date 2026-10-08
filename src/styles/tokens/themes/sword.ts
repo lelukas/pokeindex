@@ -13,13 +13,6 @@ export const sword = {
     'type-shade': 'rgb(0 0 0 / var(--color-shade-alpha))',  // Darker half of a type badge
   },
 
-  radius: {
-    sm: '0',
-    md: '0',
-    lg: '0',
-    full: '0',
-  },
-
   // How far the diagonal edge of a slanted piece (type badge, tab, filter tag, app bar) cuts into it.
   slant: {
     sm: '0.5rem',

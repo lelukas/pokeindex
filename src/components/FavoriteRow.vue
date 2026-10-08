@@ -163,6 +163,7 @@ const image = computed(() => imageOf(pokemon))
 }
 
 [data-theme='sword'] .row {
+  border-radius: 0;
   background: var(--color-surface-muted);
 
   @mixin sword-selector -52px;

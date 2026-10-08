@@ -47,6 +47,7 @@ const { type, size = 'sm' } = defineProps<{
   block-size: var(--block-size-sm);
   padding-inline: 2.25rem 0.625rem;
   border: 0;
+  border-radius: 0;
   text-transform: uppercase;
 
   /* The darker half on the right, cut at a slant. */

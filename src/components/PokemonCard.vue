@@ -87,6 +87,7 @@ const image = computed(() => imageOf(pokemon))
 [data-theme='sword'] .card {
   gap: 0;
   padding: 0;
+  border-radius: 0;
   background: var(--color-surface-muted);
 
   @mixin sword-selector -40px;
