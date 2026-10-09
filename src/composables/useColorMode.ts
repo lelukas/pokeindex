@@ -15,7 +15,7 @@ export type ColorMode = (typeof COLOR_MODES)[number]['id']
 
 function load(): ColorMode {
   const stored = readStorage(STORAGE_KEY)
-  return COLOR_MODES.find((option) => option.id === stored)?.id ?? 'system'
+  return COLOR_MODES.find((option) => option.id === stored)?.id ?? 'light'
 }
 
 /** Module scope: every `useColorMode()` call shares this state, like a Pinia store. */
@@ -45,7 +45,7 @@ watch(mode, (value) => writeStorage(STORAGE_KEY, value))
  * `index.html` sets the attribute before the first paint.
  */
 export function useColorMode() {
-  const current = computed(() => COLOR_MODES.find((option) => option.id === mode.value) ?? COLOR_MODES[2])
+  const current = computed(() => COLOR_MODES.find((option) => option.id === mode.value) ?? COLOR_MODES[0])
 
   /** Moves to the next mode in `COLOR_MODES`, back to the first after the last. */
   function cycle() {
