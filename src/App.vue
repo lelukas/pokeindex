@@ -7,11 +7,14 @@ import FavoriteRow from '@/components/FavoriteRow.vue'
 import PokemonModal from '@/components/modals/PokemonModal.vue'
 import PokemonCard from '@/components/PokemonCard.vue'
 import TypeFilter from '@/components/TypeFilter.vue'
+import { useFavicon } from '@/composables/useFavicon'
 import { useFavoritePokemon } from '@/composables/useFavoritePokemon'
 import { useFavorites } from '@/composables/useFavorites'
 import { usePokemonList } from '@/composables/usePokemonList'
 import { useTheme } from '@/composables/useTheme'
 import type { Pokemon } from '@/types/pokeapi'
+
+useFavicon()
 
 const { pokemon, loading, error, hasMore, loadMore } = usePokemonList()
 const { theme } = useTheme()
