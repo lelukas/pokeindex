@@ -263,10 +263,10 @@ function requestClose() {
   inset: 0;
   background-image: linear-gradient(
     225.81deg,
-    rgb(223 255 253) 0%,
-    rgb(225 250 248) 41.27%,
-    rgb(232 235 235) 90.71%,
-    rgb(233 233 233) 96.85%
+    var(--color-tint-1) 0%,
+    var(--color-tint-2) 41.27%,
+    var(--color-tint-3) 90.71%,
+    var(--color-tint-4) 96.85%
   );
   background-repeat: no-repeat;
   background-position: bottom;

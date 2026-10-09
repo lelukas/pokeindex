@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises'
 import StyleDictionary from 'style-dictionary'
 import type { TransformedToken } from 'style-dictionary/types'
-import { themes, tokens } from '../src/styles/tokens/index.ts'
+import { darkThemes, themes, tokens } from '../src/styles/tokens/index.ts'
 
 const OUT_DIR = 'src/styles/generated/'
 const HEADER = 'Do not edit directly. Generated from src/styles/tokens/ by scripts/build-tokens.ts'
@@ -86,13 +86,19 @@ const sd = new StyleDictionary({
 
 await sd.buildAllPlatforms()
 
-// Theme overrides: one `[data-theme]` block each. Same variable names as `:root`, so the cascade swaps them.
-const themeBlocks = Object.entries(themes).map(([theme, groups]) => {
+// Theme overrides: one `[data-theme]` block each, then the dark sets under `[data-mode='dark']`.
+// Same variable names as `:root`, so the cascade swaps them. A dark block has one more attribute
+// than its theme's light block, so it wins whatever the order.
+const block = (selector: string, groups: Record<string, Record<string, string | number>>) => {
   const vars = Object.entries(groups).flatMap(([group, entries]) =>
     Object.entries(entries).map(([name, value]) => `  --${group}-${name.replace(/\./g, '-')}: ${value};`),
   )
-  return `[data-theme='${theme}'] {\n${vars.join('\n')}\n}\n`
-})
+  return `${selector} {\n${vars.join('\n')}\n}\n`
+}
+const themeBlocks = [
+  ...Object.entries(themes).map(([theme, groups]) => block(`[data-theme='${theme}']`, groups)),
+  ...Object.entries(darkThemes).map(([theme, groups]) => block(`[data-theme='${theme}'][data-mode='dark']`, groups)),
+]
 await writeFile(`${OUT_DIR}themes.css`, `/* ${HEADER} */\n${themeBlocks.join('\n')}`)
 
 console.log(`tokens: generated tokens.css, themes.css, index.ts, breakpoints.pcss in ${OUT_DIR}`)

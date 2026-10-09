@@ -129,6 +129,27 @@ export const tokens = {
 } as const
 
 /**
+ * Dark mode of the default theme: only the `color` tokens that change. Each theme file has its own
+ * dark set, emitted under `[data-theme='<name>'][data-mode='dark']`.
+ */
+export const dark = {
+  color: {
+    canvas: '#020817',
+    'on-canvas': '#f8fafc',
+    surface: '#0f172a',
+    'on-surface': '#f8fafc',
+    'surface-muted': '#1e293b',
+    'on-surface-muted': '#94a3b8',
+    line: '#334155',
+    primary: '#60a5fa',
+    'primary-hover': '#94a3b8',
+    'on-primary': '#020817',
+    ink: '#f1f5f9',
+    backdrop: 'rgb(0 0 0 / 0.7)',
+  },
+} as const satisfies ThemeOverrides
+
+/**
  * The shape of a theme file: groups of overrides, emitted under `[data-theme='<name>']`.
  * Same groups and keys as `tokens`, but only the values that differ: the rest are inherited
  * from `:root`. A key that is not in `tokens` (like `type-shade`) is only for that theme's own rules.
