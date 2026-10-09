@@ -51,6 +51,7 @@ export const swordDark = {
   color: {
     ...dark.color,
     canvas: '#050505',
+    surface: '#050505',
     primary: '#ffffff',
     'primary-hover': '#bfbfbf',
     'on-primary': '#000000',
