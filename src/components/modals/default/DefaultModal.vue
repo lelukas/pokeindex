@@ -301,7 +301,7 @@ function onClick(event: MouseEvent) {
         </div>
       </section>
 
-      <div class="box">
+      <div class="box tabs-box">
         <TabList v-model="tab" :tabs="TABS">
           <KeepAlive>
             <StatsTab v-if="tab === 'stats'" :pokemon="pokemon" :play="statsPlay" />
@@ -449,7 +449,29 @@ function onClick(event: MouseEvent) {
   box-shadow: var(--shadow-card);
 }
 
+/* The tabs take the height that is left, and their content scrolls inside. A viewport too short
+   for that keeps a minimum height and scrolls the whole dialog instead. */
+.tabs-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 20rem;
+
+  :deep(.tabs) {
+    flex: 1;
+    min-block-size: 0;
+  }
+
+  :deep([role='tabpanel']) {
+    flex: 1;
+    min-block-size: 0;
+    padding-inline-end: var(--spacing-2);
+    overflow-y: auto;
+  }
+}
+
 .summary {
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-6);
