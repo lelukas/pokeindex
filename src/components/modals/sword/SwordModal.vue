@@ -365,6 +365,10 @@ function requestClose() {
   }
 }
 
+[data-mode='dark'] .pokeball {
+  opacity: 0.05;
+}
+
 .artwork {
   flex: none;
   block-size: var(--artwork-size);
