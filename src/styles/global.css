@@ -11,6 +11,11 @@
 
 html {
   scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+[data-mode='dark'] {
+  color-scheme: dark;
 }
 
 /* The dialog backdrop does not cover the scrollbar gutter, and the gutter only takes

@@ -5,6 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pocket Pokédex</title>
+    <script>
+      // Sets data-theme and data-mode before the first paint. Same keys and values as
+      // src/composables/useTheme.ts and useColorMode.ts.
+      try {
+        var root = document.documentElement
+        var theme = localStorage.getItem('pokeindex:theme')
+        var mode = localStorage.getItem('pokeindex:color-mode')
+        var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        root.dataset.theme = ['sword', 'gold'].indexOf(theme) < 0 ? 'default' : theme
+        root.dataset.mode = dark ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

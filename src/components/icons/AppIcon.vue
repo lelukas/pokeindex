@@ -1,7 +1,7 @@
 <script lang="ts">
-import { Brush, Check, ChevronDown, Minus, Plus, Star, Sun, X } from '@lucide/vue'
+import { Brush, Check, ChevronDown, Minus, Moon, Plus, Star, Sun, SunMoon, X } from '@lucide/vue'
 
-export type IconName = 'star' | 'sun' | 'brush' | 'chevron-down' | 'check' | 'plus' | 'minus' | 'x'
+export type IconName = 'star' | 'sun' | 'moon' | 'sun-moon' | 'brush' | 'chevron-down' | 'check' | 'plus' | 'minus' | 'x'
 
 function lucide(name: IconName) {
   switch (name) {
@@ -9,6 +9,10 @@ function lucide(name: IconName) {
       return Star
     case 'sun':
       return Sun
+    case 'moon':
+      return Moon
+    case 'sun-moon':
+      return SunMoon
     case 'brush':
       return Brush
     case 'chevron-down':

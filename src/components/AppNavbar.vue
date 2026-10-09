@@ -3,6 +3,7 @@ import AppButton from '@/components/AppButton.vue'
 import AppIcon from '@/components/icons/AppIcon.vue'
 import IconButton from '@/components/IconButton.vue'
 import ThemeDropdown from '@/components/ThemeDropdown.vue'
+import { useColorMode } from '@/composables/useColorMode'
 import { useTheme } from '@/composables/useTheme'
 
 defineProps<{
@@ -16,6 +17,7 @@ const emit = defineEmits<{
 }>()
 
 const { theme, themes } = useTheme()
+const { current, cycle } = useColorMode()
 </script>
 
 <template>
@@ -29,7 +31,13 @@ const { theme, themes } = useTheme()
         </span>
       </AppButton>
       <ThemeDropdown v-model="theme" :options="themes" />
-      <IconButton class="mode" label="Toggle mode" :icon="'sun'" />
+      <IconButton
+        class="mode"
+        :label="`Color mode: ${current.label}. Click to change`"
+        :title="`Color mode: ${current.label}`"
+        :icon="current.icon"
+        @click="cycle"
+      />
     </div>
   </header>
 </template>
