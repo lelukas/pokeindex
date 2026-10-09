@@ -72,6 +72,14 @@ To add or change a value, edit the file in `tokens/` and run `npm run tokens`.
 | `line-height`  | `--line-height-md`                | Use the pair: `--font-size-lg` with `--line-height-lg`   |
 | `font-weight`  | `--font-weight-semibold`          |                                                          |
 
+### Dark mode
+
+`<html>` carries `data-theme` (the theme) and `data-mode` (`light` or `dark`). Components use the same
+`var(--color-*)` in both modes: never write a color for one mode in a component. Dark values live in
+`tokens/`: `dark` in `base.ts` for the default theme, and `<theme>Dark` in each theme file (spread
+`dark.color` and override what differs). A theme's dark set must cover every `color` key that its
+light set overrides, because the dark block does not inherit from the light one.
+
 Type colors are applied dynamically from the API data:
 
 ```vue
